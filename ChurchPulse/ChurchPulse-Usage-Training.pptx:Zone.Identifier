@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://claude.ai/chat/f7f8b30b-bb1d-4770-8d7d-df851850b3b3
+HostUrl=https://claude.ai/api/organizations/f690d5c7-aa32-4153-9cb3-0483404571ba/conversations/f7f8b30b-bb1d-4770-8d7d-df851850b3b3/wiggle/download-file?path=%2Fmnt%2Fuser-data%2Foutputs%2FChurchPulse-Usage-Training.pptx

@@ -1,0 +1,20 @@
+{
+  "name": "churchpulse-api",
+  "version": "1.0.0",
+  "description": "ChurchPulse API Engine — Express server on WSL",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.0",
+    "zod": "^3.25.76"
+  }
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ChurchPulse — Shepherd Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A1420;
+    --surface: #121F33;
+    --surface-raised: #1A2B47;
+    --border: #223350;
+    --accent: #E3A335;
+    --accent-deep: #B87F1E;
+    --success: #4CAF7D;
+    --danger: #D9695F;
+    --danger-dim: #3A2229;
+    --text-primary: #F2EFE6;
+    --text-muted: #8DA0BD;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 50% 0%, #16233A 0%, var(--bg) 60%);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ---------- Login screen (same pattern as Usher Mode) ---------- */
+  #loginScreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  #appScreen { display: none; }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px 32px;
+  }
+
+  .brand { text-align: center; margin-bottom: 4px; }
+  .brand .mark {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .brand .mark svg { width: 16px; height: 16px; }
+  .brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px; font-weight: 700; margin: 6px 0 0;
+  }
+
+  label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text-muted); margin: 18px 0 8px;
+  }
+  label:first-of-type { margin-top: 28px; }
+
+  input[type="tel"], input[type="password"] {
+    width: 100%; padding: 16px; font-size: 17px; font-family: inherit;
+    background: var(--bg); border: 1.5px solid var(--border);
+    border-radius: 12px; color: var(--text-primary); outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input::placeholder { color: #5A6C89; }
+  input:focus { border-color: var(--accent); }
+
+  .btn {
+    width: 100%; padding: 18px; margin-top: 24px; font-family: inherit;
+    font-size: 17px; font-weight: 700; border: none; border-radius: 12px;
+    cursor: pointer; transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #241a05; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .error-text {
+    color: var(--danger); font-size: 14px; margin-top: 14px;
+    text-align: center; min-height: 18px;
+  }
+
+  /* ---------- Dashboard header ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .topbar .greeting { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .topbar .greeting span { color: var(--text-primary); font-size: 18px; display: block; font-family: 'Space Grotesk', sans-serif; margin-top: 2px; }
+  .topbar-actions { display: flex; align-items: center; gap: 14px; }
+  .icon-btn {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text-muted); transition: all 0.15s ease;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn.spinning svg { animation: spin 0.6s linear; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .signout {
+    background: none; border: none; color: var(--text-muted); font-size: 12px;
+    font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;
+  }
+
+  /* ---------- Section groups ---------- */
+  .section { margin-bottom: 24px; }
+  .section-header {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 10px; padding-left: 2px;
+  }
+  .section-header .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .section-header.overdue .dot { background: var(--danger); }
+  .section-header.today .dot { background: var(--accent); }
+  .section-header.upcoming .dot { background: var(--text-muted); }
+  .section-header .badge {
+    background: var(--surface-raised); border-radius: 999px;
+    padding: 1px 8px; font-size: 11px; color: var(--text-primary);
+  }
+
+  /* ---------- Task card ---------- */
+  .task-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin-bottom: 10px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .task-card.overdue { border-left: 3px solid var(--danger); }
+  .task-card.today { border-left: 3px solid var(--accent); }
+  .task-card.removing { opacity: 0; transform: translateX(30px) scale(0.96); }
+
+  .task-top { display: flex; align-items: flex-start; gap: 12px; }
+  .task-icon {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--surface-raised);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    color: var(--accent);
+  }
+  .task-icon svg { width: 18px; height: 18px; }
+  .task-info { flex: 1; min-width: 0; }
+  .task-type { font-size: 15px; font-weight: 700; margin: 0 0 2px; }
+  .task-visitor { font-size: 14px; color: var(--text-muted); margin: 0; }
+  .task-visitor a { color: var(--text-muted); text-decoration: none; }
+  .task-due {
+    font-size: 12px; font-weight: 700; white-space: nowrap;
+    padding: 4px 9px; border-radius: 999px; flex-shrink: 0;
+  }
+  .task-due.overdue { background: var(--danger-dim); color: #F0A79F; }
+  .task-due.today { background: #3A2E14; color: var(--accent); }
+  .task-due.upcoming { background: var(--surface-raised); color: var(--text-muted); }
+
+  .task-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .task-btn {
+    flex: 1; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    border: 1.5px solid var(--border); background: transparent; color: var(--text-primary);
+    cursor: pointer; transition: all 0.12s ease;
+  }
+  .task-btn:active { transform: scale(0.96); }
+  .task-btn.complete { background: var(--success); border-color: var(--success); color: #0d1f16; }
+  .task-btn.skip { color: var(--text-muted); }
+  .note-toggle {
+    background: none; border: none; color: var(--text-muted); font-size: 12px;
+    text-decoration: underline; cursor: pointer; padding: 0; margin-top: 10px; display: block;
+  }
+  .note-area {
+    display: none; margin-top: 10px;
+  }
+  .note-area.open { display: block; }
+  .note-area textarea {
+    width: 100%; min-height: 56px; padding: 10px; font-family: inherit; font-size: 13px;
+    background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+    color: var(--text-primary); outline: none; resize: vertical;
+  }
+  .note-area textarea:focus { border-color: var(--accent); }
+
+  /* ---------- Empty state ---------- */
+  .empty-state {
+    text-align: center; padding: 50px 20px; color: var(--text-muted);
+  }
+  .empty-state svg { width: 40px; height: 40px; color: var(--accent); margin-bottom: 14px; }
+  .empty-state p { font-size: 15px; font-weight: 600; margin: 0; color: var(--text-primary); }
+  .empty-state span { font-size: 13px; }
+
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--success); color: #0d1f16; font-weight: 700; font-size: 14px;
+    padding: 14px 22px; border-radius: 12px; opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; white-space: nowrap; z-index: 10;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="loginScreen">
+  <div class="card">
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+        </svg>
+        ChurchPulse
+      </div>
+      <h1>Shepherd Dashboard</h1>
+    </div>
+
+    <label for="loginPhone">Phone</label>
+    <input type="tel" id="loginPhone" placeholder="+232 XX XXX XXXX" autocomplete="tel" />
+
+    <label for="loginPassword">Password</label>
+    <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+
+    <button class="btn btn-primary" id="loginBtn">Sign In</button>
+    <div class="error-text" id="loginError"></div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD SCREEN ============ -->
+<div id="appScreen">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="greeting">Your follow-ups<span id="whoName"></span></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="refreshBtn" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="signout" id="signOutBtn">Sign out</button>
+      </div>
+    </div>
+
+    <div id="taskContainer"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Configuration ----
+  // Same API as Usher Mode. On the shepherd's own phone, swap this for
+  // your server's LAN IP or deployed URL, e.g. "http://192.168.1.42:4000"
+  const API_BASE_URL = "http://localhost:4000";
+
+  let authToken = null;
+  let currentUser = null;
+  let allTasks = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  const TASK_META = {
+    welcome_whatsapp: { label: "Welcome WhatsApp message", icon: iconMessage() },
+    welcome_call:      { label: "Welcome call",            icon: iconPhone() },
+    checkin_message:   { label: "Check-in message",        icon: iconMessage() },
+    personal_visit:    { label: "Personal visit",          icon: iconHome() },
+    invite_followup:   { label: "Invite to next event",    icon: iconCalendar() },
+  };
+
+  // ---------- Login ----------
+  $("loginBtn").addEventListener("click", handleLogin);
+  $("loginPassword").addEventListener("keydown", (e) => { if (e.key === "Enter") handleLogin(); });
+
+  async function handleLogin() {
+    const phone = $("loginPhone").value.trim();
+    const password = $("loginPassword").value;
+    const errorEl = $("loginError");
+    errorEl.textContent = "";
+
+    if (!phone || !password) {
+      errorEl.textContent = "Enter both phone and password.";
+      return;
+    }
+
+    $("loginBtn").disabled = true;
+    $("loginBtn").textContent = "Signing in...";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorEl.textContent = data.error || "Sign in failed.";
+        return;
+      }
+      if (data.user.role !== "shepherd" && data.user.role !== "admin") {
+        errorEl.textContent = "This account isn't authorized for the Shepherd Dashboard.";
+        return;
+      }
+
+      authToken = data.token;
+      currentUser = data.user;
+      showAppScreen();
+      loadTasks();
+    } catch (err) {
+      errorEl.textContent = "Couldn't reach the server. Check your connection.";
+      console.error(err);
+    } finally {
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Sign In";
+    }
+  }
+
+  function showAppScreen() {
+    $("loginScreen").style.display = "none";
+    $("appScreen").style.display = "block";
+    $("whoName").textContent = currentUser.name;
+  }
+
+  $("signOutBtn").addEventListener("click", () => {
+    authToken = null;
+    currentUser = null;
+    allTasks = [];
+    $("loginPassword").value = "";
+    $("appScreen").style.display = "none";
+    $("loginScreen").style.display = "flex";
+  });
+
+  $("refreshBtn").addEventListener("click", () => {
+    $("refreshBtn").classList.add("spinning");
+    loadTasks().finally(() => {
+      setTimeout(() => $("refreshBtn").classList.remove("spinning"), 400);
+    });
+  });
+
+  // ---------- Load & render tasks ----------
+  async function loadTasks() {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/tasks?status=pending`, {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (res.status === 401) { $("signOutBtn").click(); return; }
+        console.error(data.error);
+        return;
+      }
+
+      allTasks = data.tasks;
+      renderTasks();
+    } catch (err) {
+      console.error("Load tasks failed:", err);
+    }
+  }
+
+  function bucketOf(dueDateStr) {
+    const due = new Date(dueDateStr);
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayEnd = new Date(todayStart.getTime() + 24 * 60 * 60 * 1000);
+
+    if (due < todayStart) return "overdue";
+    if (due < todayEnd) return "today";
+    return "upcoming";
+  }
+
+  function dueLabel(dueDateStr, bucket) {
+    const due = new Date(dueDateStr);
+    const now = new Date();
+    const diffDays = Math.round((due - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / (1000 * 60 * 60 * 24));
+
+    if (bucket === "overdue") {
+      const days = Math.abs(diffDays);
+      return days <= 1 ? "Overdue" : `${days} days overdue`;
+    }
+    if (bucket === "today") {
+      return `Today, ${due.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+    }
+    return diffDays === 1 ? "Tomorrow" : `In ${diffDays} days`;
+  }
+
+  function renderTasks() {
+    const container = $("taskContainer");
+    container.innerHTML = "";
+
+    if (allTasks.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          ${iconCheck()}
+          <p>All caught up!</p>
+          <span>No pending follow-ups right now.</span>
+        </div>`;
+      return;
+    }
+
+    const groups = { overdue: [], today: [], upcoming: [] };
+    allTasks.forEach((t) => groups[bucketOf(t.due_date)].push(t));
+
+    const sections = [
+      { key: "overdue", label: "Overdue" },
+      { key: "today", label: "Today" },
+      { key: "upcoming", label: "Upcoming" },
+    ];
+
+    sections.forEach(({ key, label }) => {
+      const tasks = groups[key];
+      if (tasks.length === 0) return;
+
+      const section = document.createElement("div");
+      section.className = "section";
+      section.innerHTML = `
+        <div class="section-header ${key}">
+          <span class="dot"></span> ${label} <span class="badge">${tasks.length}</span>
+        </div>
+        <div class="section-tasks" data-section="${key}"></div>
+      `;
+      container.appendChild(section);
+
+      const listEl = section.querySelector(".section-tasks");
+      tasks.forEach((task) => listEl.appendChild(renderTaskCard(task, key)));
+    });
+  }
+
+  function renderTaskCard(task, bucket) {
+    const meta = TASK_META[task.type] || { label: task.type, icon: iconMessage() };
+    const card = document.createElement("div");
+    card.className = `task-card ${bucket}`;
+    card.dataset.taskId = task.id;
+
+    card.innerHTML = `
+      <div class="task-top">
+        <div class="task-icon">${meta.icon}</div>
+        <div class="task-info">
+          <p class="task-type">${meta.label}</p>
+          <p class="task-visitor">${task.visitor_name} · <a href="tel:${task.visitor_phone}">${task.visitor_phone}</a></p>
+        </div>
+        <div class="task-due ${bucket}">${dueLabel(task.due_date, bucket)}</div>
+      </div>
+      <div class="task-actions">
+        <button class="task-btn complete">Complete</button>
+        <button class="task-btn skip">Skip</button>
+      </div>
+      <button class="note-toggle">+ Add a note</button>
+      <div class="note-area">
+        <textarea placeholder="e.g. Left a voicemail, will try again tomorrow"></textarea>
+      </div>
+    `;
+
+    card.querySelector(".complete").addEventListener("click", () => updateTask(task.id, "completed", card));
+    card.querySelector(".skip").addEventListener("click", () => updateTask(task.id, "skipped", card));
+    card.querySelector(".note-toggle").addEventListener("click", (e) => {
+      card.querySelector(".note-area").classList.toggle("open");
+      e.target.style.display = "none";
+    });
+
+    return card;
+  }
+
+  async function updateTask(taskId, status, cardEl) {
+    const notesEl = cardEl.querySelector(".note-area textarea");
+    const notes = notesEl.value.trim();
+    const body = { status };
+    if (notes) body.notes = notes;
+
+    cardEl.querySelectorAll("button").forEach((b) => (b.disabled = true));
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/tasks/${taskId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        showToast(data.error || "Couldn't update task", true);
+        cardEl.querySelectorAll("button").forEach((b) => (b.disabled = false));
+        return;
+      }
+
+      showToast(status === "completed" ? "Marked complete ✓" : "Skipped");
+      cardEl.classList.add("removing");
+      setTimeout(() => {
+        cardEl.remove();
+        allTasks = allTasks.filter((t) => t.id !== taskId);
+        // If a section is now empty, re-render to drop its header
+        renderTasksIfEmpty();
+      }, 250);
+    } catch (err) {
+      showToast("Couldn't reach the server", true);
+      cardEl.querySelectorAll("button").forEach((b) => (b.disabled = false));
+      console.error(err);
+    }
+  }
+
+  function renderTasksIfEmpty() {
+    document.querySelectorAll(".section-tasks").forEach((el) => {
+      if (el.children.length === 0) el.closest(".section").remove();
+    });
+    if (allTasks.length === 0) renderTasks();
+  }
+
+  function showToast(message, isError) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.style.background = isError ? "var(--danger)" : "var(--success)";
+    toast.style.color = isError ? "#2a0d0a" : "#0d1f16";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  // ---------- Icons ----------
+  function iconPhone() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+  function iconMessage() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+  function iconHome() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 22V12h6v10" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+  function iconCalendar() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+  function iconCheck() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4L12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+</script>
+
+</body>
+</html>

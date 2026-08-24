@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ChurchPulse — Usher Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A1420;
+    --surface: #121F33;
+    --surface-raised: #1A2B47;
+    --border: #223350;
+    --accent: #E3A335;
+    --accent-deep: #B87F1E;
+    --success: #4CAF7D;
+    --danger: #D9695F;
+    --text-primary: #F2EFE6;
+    --text-muted: #8DA0BD;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 50% 0%, #16233A 0%, var(--bg) 60%);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+  /* ---------- Shared card shell ---------- */
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px 32px;
+  }
+
+  .brand {
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .brand .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .brand .mark svg { width: 16px; height: 16px; }
+  .brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 6px 0 0;
+  }
+
+  /* ---------- Login screen ---------- */
+  #loginScreen { display: flex; }
+  #appScreen { display: none; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 18px 0 8px;
+  }
+  label:first-of-type { margin-top: 28px; }
+
+  input[type="text"], input[type="tel"], input[type="password"] {
+    width: 100%;
+    padding: 16px 16px;
+    font-size: 17px;
+    font-family: inherit;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input::placeholder { color: #5A6C89; }
+  input:focus { border-color: var(--accent); }
+
+  .btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 24px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #241a05; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .error-text {
+    color: var(--danger);
+    font-size: 14px;
+    margin-top: 14px;
+    text-align: center;
+    min-height: 18px;
+  }
+
+  /* ---------- App (entry) screen ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .topbar .who {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .topbar .who span { color: var(--text-primary); }
+  .signout {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* The signature element: the live tally */
+  .tally {
+    background: linear-gradient(160deg, var(--surface-raised), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px;
+    text-align: center;
+    margin-bottom: 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tally .count {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tally .count.pulse { transform: scale(1.15); }
+  .tally .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .field-group { margin-top: 0; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .chip {
+    padding: 12px 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s ease;
+  }
+  .chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #241a05;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--success);
+    color: #0d1f16;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="card" id="loginScreen">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+      </svg>
+      ChurchPulse
+    </div>
+    <h1>Usher Mode</h1>
+  </div>
+
+  <label for="loginPhone">Phone</label>
+  <input type="tel" id="loginPhone" placeholder="+232 XX XXX XXXX" autocomplete="tel" />
+
+  <label for="loginPassword">Password</label>
+  <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+
+  <button class="btn btn-primary" id="loginBtn">Sign In</button>
+  <div class="error-text" id="loginError"></div>
+</div>
+
+<!-- ============ ENTRY SCREEN ============ -->
+<div class="card" id="appScreen">
+  <div class="topbar">
+    <div class="who">Signed in as <span id="whoName"></span></div>
+    <button class="signout" id="signOutBtn">Sign out</button>
+  </div>
+
+  <div class="tally">
+    <div class="count display" id="tallyCount">0</div>
+    <div class="label">Visitors logged today</div>
+  </div>
+
+  <div class="field-group">
+    <label for="visitorName">Full name</label>
+    <input type="text" id="visitorName" placeholder="e.g. Mariama Kamara" autocomplete="off" />
+
+    <label for="visitorPhone">Phone number</label>
+    <input type="tel" id="visitorPhone" placeholder="+232 XX XXX XXXX" autocomplete="off" />
+
+    <label>How did they hear about us?</label>
+    <div class="chips" id="sourceChips">
+      <div class="chip selected" data-value="walk-in">Walk-in</div>
+      <div class="chip" data-value="invited">Invited</div>
+      <div class="chip" data-value="social_media">Social Media</div>
+      <div class="chip" data-value="returning">Returning</div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="submitBtn">Log Visitor</button>
+  <div class="error-text" id="submitError"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- Configuration ----
+  // Point this at your Express API. On the same WSL machine during dev,
+  // localhost works. On a real device (usher's tablet) during a service,
+  // swap this for the machine's LAN IP or deployed URL, e.g.
+  // "http://192.168.1.42:4000"
+  const API_BASE_URL = "http://localhost:4000";
+
+  // Token kept in memory only (not localStorage) — ushers sign in once
+  // per shift, which is an acceptable tradeoff for not persisting
+  // credentials in browser storage.
+  let authToken = null;
+  let currentUser = null;
+  let visitorsToday = 0;
+  let selectedSource = "walk-in";
+
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Login ----------
+  $("loginBtn").addEventListener("click", handleLogin);
+  $("loginPassword").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleLogin();
+  });
+
+  async function handleLogin() {
+    const phone = $("loginPhone").value.trim();
+    const password = $("loginPassword").value;
+    const errorEl = $("loginError");
+    errorEl.textContent = "";
+
+    if (!phone || !password) {
+      errorEl.textContent = "Enter both phone and password.";
+      return;
+    }
+
+    $("loginBtn").disabled = true;
+    $("loginBtn").textContent = "Signing in...";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorEl.textContent = data.error || "Sign in failed.";
+        return;
+      }
+
+      if (data.user.role !== "usher" && data.user.role !== "admin") {
+        errorEl.textContent = "This account isn't authorized for Usher Mode.";
+        return;
+      }
+
+      authToken = data.token;
+      currentUser = data.user;
+      showAppScreen();
+    } catch (err) {
+      errorEl.textContent = "Couldn't reach the server. Check your connection.";
+      console.error(err);
+    } finally {
+      $("loginBtn").disabled = false;
+      $("loginBtn").textContent = "Sign In";
+    }
+  }
+
+  function showAppScreen() {
+    $("loginScreen").style.display = "none";
+    $("appScreen").style.display = "block";
+    $("whoName").textContent = currentUser.name;
+    $("visitorName").focus();
+  }
+
+  $("signOutBtn").addEventListener("click", () => {
+    authToken = null;
+    currentUser = null;
+    visitorsToday = 0;
+    $("tallyCount").textContent = "0";
+    $("loginPassword").value = "";
+    $("appScreen").style.display = "none";
+    $("loginScreen").style.display = "flex";
+  });
+
+  // ---------- Source chips ----------
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      selectedSource = chip.dataset.value;
+    });
+  });
+
+  // ---------- Visitor submission ----------
+  $("submitBtn").addEventListener("click", handleSubmit);
+  $("visitorPhone").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleSubmit();
+  });
+
+  async function handleSubmit() {
+    const full_name = $("visitorName").value.trim();
+    const phone = $("visitorPhone").value.trim();
+    const errorEl = $("submitError");
+    errorEl.textContent = "";
+
+    if (!full_name) {
+      errorEl.textContent = "Enter the visitor's name.";
+      $("visitorName").focus();
+      return;
+    }
+    if (!phone) {
+      errorEl.textContent = "Enter the visitor's phone number.";
+      $("visitorPhone").focus();
+      return;
+    }
+
+    $("submitBtn").disabled = true;
+    $("submitBtn").textContent = "Saving...";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/visitors`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify({ full_name, phone, source: selectedSource }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (res.status === 401) {
+          errorEl.textContent = "Session expired. Please sign in again.";
+          $("signOutBtn").click();
+          return;
+        }
+        errorEl.textContent = data.error || "Couldn't save visitor.";
+        return;
+      }
+
+      // Success — bump the tally, show toast, clear the form
+      visitorsToday += 1;
+      bumpTally();
+      showToast(`${full_name} logged ✓`);
+      resetForm();
+    } catch (err) {
+      errorEl.textContent = "Couldn't reach the server. Check your connection.";
+      console.error(err);
+    } finally {
+      $("submitBtn").disabled = false;
+      $("submitBtn").textContent = "Log Visitor";
+    }
+  }
+
+  function bumpTally() {
+    const el = $("tallyCount");
+    el.textContent = visitorsToday;
+    el.classList.add("pulse");
+    setTimeout(() => el.classList.remove("pulse"), 250);
+  }
+
+  function showToast(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  function resetForm() {
+    $("visitorName").value = "";
+    $("visitorPhone").value = "";
+    document.querySelectorAll(".chip").forEach((c) => c.classList.remove("selected"));
+    document.querySelector('.chip[data-value="walk-in"]').classList.add("selected");
+    selectedSource = "walk-in";
+    $("visitorName").focus(); // ready for the next person immediately
+  }
+</script>
+
+</body>
+</html>

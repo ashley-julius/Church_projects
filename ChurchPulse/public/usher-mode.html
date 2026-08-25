@@ -71,7 +71,10 @@
   }
 
   /* ---------- Login screen ---------- */
-  #loginScreen { display: flex; }
+  #loginScreen {
+    display: flex;
+    flex-direction: column; /* Fixed: Prevents items from squeezing into a single row */
+  }
   #appScreen { display: none; }
 
   label {
@@ -283,16 +286,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ---- Configuration ----
-  // Point this at your Express API. On the same WSL machine during dev,
-  // localhost works. On a real device (usher's tablet) during a service,
-  // swap this for the machine's LAN IP or deployed URL, e.g.
-  // "http://192.168.1.42:4000"
   const API_BASE_URL = "http://localhost:4000";
 
-  // Token kept in memory only (not localStorage) — ushers sign in once
-  // per shift, which is an acceptable tradeoff for not persisting
-  // credentials in browser storage.
   let authToken = null;
   let currentUser = null;
   let visitorsToday = 0;
@@ -423,7 +418,6 @@
         return;
       }
 
-      // Success — bump the tally, show toast, clear the form
       visitorsToday += 1;
       bumpTally();
       showToast(`${full_name} logged ✓`);
@@ -457,7 +451,7 @@
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("selected"));
     document.querySelector('.chip[data-value="walk-in"]').classList.add("selected");
     selectedSource = "walk-in";
-    $("visitorName").focus(); // ready for the next person immediately
+    $("visitorName").focus();
   }
 </script>
 

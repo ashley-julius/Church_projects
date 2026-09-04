@@ -1,0 +1,12 @@
+
+# --- ChurchPulse local development artifacts ---
+ChurchPulse/ChurchPulse-admin-reset-password-ui-fix/
+ChurchPulse/churchpulse-phone-reset-fix/
+ChurchPulse/*.bak
+ChurchPulse/public/*.bak
+ChurchPulse/routes/*.bak
+ChurchPulse/README.txt
+ChurchPulse-backup-*.zip
+ChurchPulse-final-backup-*.zip
+soul-winning-wsl/
+# --- end ChurchPulse local development artifacts ---

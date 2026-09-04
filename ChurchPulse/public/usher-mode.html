@@ -444,7 +444,7 @@
       };
 
       $("changePasswordScreen").style.display = "none";
-      showToast("Password changed ✓");
+      showToast("Password updated successfully ✓");
       showAppScreen();
     } catch (err) {
       console.error(err);
@@ -553,7 +553,7 @@
     const toast = $("toast");
     toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1800);
+    setTimeout(() => toast.classList.remove("show"), 2800);
   }
 
   function resetForm() {

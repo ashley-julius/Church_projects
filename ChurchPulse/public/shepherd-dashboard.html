@@ -346,7 +346,7 @@ async function changePassword(){
   $("changePasswordScreen").style.display="none";
   $("appScreen").style.display="block";
   $("whoName").textContent=user.name;
-  toast("Password changed ✓");
+  toast("Password updated successfully ✓");
   await loadTasks();
  }catch(e){
   console.error(e);
@@ -997,7 +997,7 @@ function taskActor(task){
 }
 function dt(v){if(!v)return"—";return new Date(v).toLocaleString([],{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}
 function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
-function toast(m,err=false){const t=$("toast");t.textContent=m;t.style.background=err?"var(--danger)":"var(--success)";t.style.color=err?"#2a0d0a":"#0d1f16";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function toast(m,err=false){const t=$("toast");t.textContent=m;t.style.background=err?"var(--danger)":"var(--success)";t.style.color=err?"#2a0d0a":"#0d1f16";t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
 </script>
 </body>
 </html>

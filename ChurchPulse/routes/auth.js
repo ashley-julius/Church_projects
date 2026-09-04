@@ -6,7 +6,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { z } = require("zod");
 const { pool } = require("../config/db");
-
+const { normalizePhone } = require("../utils/phone");
 const router = express.Router();
 
 const loginSchema = z.object({
@@ -20,12 +20,15 @@ router.post("/login", async (req, res) => {
     return res.status(400).json({ error: "Invalid input", details: parsed.error.flatten() });
   }
   const { phone, password } = parsed.data;
+  const normalizedPhone = normalizePhone(phone);
 
   try {
     const result = await pool.query(
-      "SELECT id, name, phone, role, password_hash, is_active FROM users WHERE phone = $1",
-      [phone]
-    );
+  `SELECT id, name, phone, role, password_hash, is_active
+   FROM users
+   WHERE regexp_replace(phone, '[^0-9+]', '', 'g') = $1`,
+  [normalizedPhone]
+);
 
     // Same error for "no such user" and "wrong password" — don't leak
     // which one it was, standard practice against user enumeration.

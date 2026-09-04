@@ -513,6 +513,48 @@
     height: 16px;
   }
 
+  .reset-password-btn {
+    border: 1px solid #8a651f;
+    background: #2f2717;
+    color: #f1c46b;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .reset-password-btn:hover {
+    background: #3a2f1b;
+    color: #ffd98a;
+  }
+
+  .reset-password-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .credential-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .credential-copy {
+    background: #0c1928;
+    border: 1px solid #315074;
+    color: #c7d8ec;
+  }
+
+  .credential-copy:hover {
+    background: #172941;
+    color: #ffffff;
+  }
+
+
   .visitor-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1238,13 +1280,15 @@
     </section>
 
     <div class="credential-banner" id="credBanner">
-      <div class="label">New staff password (shown once)</div>
+      <div class="label" id="credLabel">Staff password (shown once)</div>
       <div class="value" id="credValue"></div>
       <div class="hint">
-        Share this with them directly. They can use it to sign in
-        to Usher Mode or the Shepherd Dashboard.
+        Share this directly with the staff member. Once dismissed, ChurchPulse will not show this password again.
       </div>
-      <button class="btn btn-primary" id="credDismiss" style="margin-top:12px;">Got it</button>
+      <div class="credential-actions">
+        <button class="btn credential-copy" id="credCopy" type="button">Copy Password</button>
+        <button class="btn btn-primary" id="credDismiss" type="button">Got it</button>
+      </div>
     </div>
 
     <div class="section-title">Add Staff Member</div>
@@ -1676,7 +1720,8 @@ $("addStaffBtn").addEventListener(
 
       showCredentialBanner(
         data.temporaryPassword,
-        data.user.phone
+        data.user.phone,
+        "New staff password (shown once)"
       );
 
       showToast(`${data.user.name} added ✓`);
@@ -1692,18 +1737,35 @@ $("addStaffBtn").addEventListener(
   }
 );
 
-function showCredentialBanner(password, phone) {
+let currentCredentialPassword = "";
+
+function showCredentialBanner(password, phone, label = "Staff password (shown once)") {
+  currentCredentialPassword = password || "";
+  $("credLabel").textContent = label;
   $("credValue").textContent =
     `Phone: ${phone} · Password: ${password}`;
 
   $("credBanner").classList.add("show");
+  $("credBanner").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-$("credDismiss")
-  .addEventListener(
-    "click",
-    () => $("credBanner").classList.remove("show")
-  );
+$("credCopy").addEventListener("click", async () => {
+  if (!currentCredentialPassword) return;
+
+  try {
+    await navigator.clipboard.writeText(currentCredentialPassword);
+    showToast("Password copied ✓");
+  } catch (err) {
+    console.error("Copy password failed:", err);
+    showToast("Couldn't copy password automatically.", true);
+  }
+});
+
+$("credDismiss").addEventListener("click", () => {
+  currentCredentialPassword = "";
+  $("credValue").textContent = "";
+  $("credBanner").classList.remove("show");
+});
 
 async function loadStaff() {
   try {
@@ -1781,6 +1843,21 @@ function renderStaff() {
       </div>
 
       <div class="staff-actions">
+        ${
+          user.role !== "admin"
+            ? `
+              <button
+                class="reset-password-btn"
+                type="button"
+                data-action="reset-password"
+                title="Generate a new temporary password"
+              >
+                Reset Password
+              </button>
+            `
+            : ""
+        }
+
         <div
           class="icon-btn"
           title="${user.is_active ? "Deactivate" : "Reactivate"}"
@@ -1797,6 +1874,15 @@ function renderStaff() {
         "click",
         () => toggleActive(user)
       );
+
+    const resetBtn = card.querySelector('[data-action="reset-password"]');
+
+    if (resetBtn) {
+      resetBtn.addEventListener(
+        "click",
+        () => resetStaffPassword(user, resetBtn)
+      );
+    }
 
     container.appendChild(card);
   });
@@ -1844,6 +1930,66 @@ async function toggleActive(user) {
     console.error(err);
   }
 }
+
+async function resetStaffPassword(user, button) {
+  if (user.role === "admin") {
+    showToast("Admin passwords must be changed through the admin account flow.", true);
+    return;
+  }
+
+  const confirmed = window.confirm(
+    `Reset password for ${user.name}?\n\n` +
+    `A new temporary password will be generated and the old password will stop working.`
+  );
+
+  if (!confirmed) return;
+
+  const previousText = button?.textContent || "Reset Password";
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Resetting...";
+  }
+
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/users/${user.id}/reset-password`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showToast(
+        data.error || "Couldn't reset password",
+        true
+      );
+      return;
+    }
+
+    showCredentialBanner(
+      data.temporaryPassword,
+      data.user.phone,
+      "Reset password (shown once)"
+    );
+
+    showToast(`${data.user.name}'s password was reset ✓`);
+  } catch (err) {
+    console.error("Reset password failed:", err);
+    showToast("Couldn't reach the server", true);
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = previousText;
+    }
+  }
+}
+
 
 async function loadVisitors() {
   try {

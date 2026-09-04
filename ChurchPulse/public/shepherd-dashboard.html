@@ -273,7 +273,7 @@ input,textarea{width:100%;background:#08131f;color:var(--text);border:1.5px soli
 <div id="toast" class="toast"></div>
 
 <script>
-const API="http://localhost:4000";let token=null,user=null,tasks=[];let searchQuery="";let statusFilter="all";
+const API="";let token=null,user=null,tasks=[];let searchQuery="";let statusFilter="all";
 const $=id=>document.getElementById(id);
 $("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};
 

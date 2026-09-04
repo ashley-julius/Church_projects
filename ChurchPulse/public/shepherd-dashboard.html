@@ -7,13 +7,13 @@
 <style>
 :root{--bg:#0A1420;--surface:#121F33;--border:#29415f;--accent:#E3A335;--success:#4CAF7D;--danger:#E36F64;--text:#F2EFE6;--muted:#8DA0BD}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}button,input,textarea{font:inherit}
-#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}#appScreen{display:none}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}#changePasswordScreen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}#appScreen{display:none}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}.login{width:min(430px,100%)}
 h1,h2,h3{margin-top:0}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em}
 label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:16px 0 7px}
 input,textarea{width:100%;background:#08131f;color:var(--text);border:1.5px solid var(--border);border-radius:10px;padding:13px;outline:none}
 .btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer}.primary{background:var(--accent);color:#251a05}.success{background:var(--success);color:#092116}.outline{background:#0c1928;color:#c5d4e6;border:1px solid var(--border)}
-.block{width:100%;margin-top:20px}.wrap{width:min(900px,100%);margin:auto;padding:25px 18px 60px}
+.block{width:100%;margin-top:20px}.password-note{color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0 0}.wrap{width:min(900px,100%);margin:auto;padding:25px 18px 60px}
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.topbar small{color:#8fb4e4}.topbar h2{margin:4px 0}
 .signout{background:none;border:0;color:#b0c1d7;text-decoration:underline;cursor:pointer}.refresh{width:38px;height:38px;border-radius:9px;background:var(--surface);color:var(--text);border:1px solid var(--border);cursor:pointer}
 
@@ -212,6 +212,21 @@ input,textarea{width:100%;background:#08131f;color:var(--text);border:1.5px soli
 </head>
 <body>
 <div id="loginScreen"><div class="card login"><div class="eyebrow">✝ CHURCHPULSE</div><h1>Shepherd Dashboard</h1><label>Phone</label><input id="phone" type="tel" placeholder="+232 XX XXX XXXX"><label>Password</label><input id="password" type="password" placeholder="••••••••"><button id="loginBtn" class="btn primary block">Sign In</button><div id="loginError" class="meta"></div></div></div>
+<div id="changePasswordScreen">
+  <div class="card login">
+    <div class="eyebrow">✝ CHURCHPULSE</div>
+    <h1>Create Your Password</h1>
+    <p class="password-note">
+      You're using a temporary password. Create your own private password before opening the Shepherd Dashboard.
+    </p>
+    <label>New password</label>
+    <input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+    <label>Confirm new password</label>
+    <input id="confirmPassword" type="password" placeholder="Repeat your new password" autocomplete="new-password">
+    <button id="changePasswordBtn" class="btn primary block">Save New Password</button>
+    <div id="changePasswordError" class="meta"></div>
+  </div>
+</div>
 
 <div id="appScreen"><div class="wrap">
 <div class="topbar"><div><small>Your follow-ups</small><h2 id="whoName"></h2></div><div><button id="refreshBtn" class="refresh">↻</button> <button id="signOutBtn" class="signout">Sign out</button></div></div>
@@ -283,11 +298,66 @@ async function login(){
  try{const r=await fetch(`${API}/api/auth/login`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,password})});const d=await r.json();
  if(!r.ok){$("loginError").textContent=d.error||"Sign in failed.";return}
  if(d.user.role!=="shepherd"){$("loginError").textContent="Only shepherds can access this dashboard.";return}
- token=d.token;user=d.user;$("whoName").textContent=user.name;$("loginScreen").style.display="none";$("appScreen").style.display="block";await loadTasks()
+ token=d.token;user=d.user;$("whoName").textContent=user.name;
+ if(user.must_change_password){showChangePasswordScreen();return}
+ $("loginScreen").style.display="none";$("appScreen").style.display="block";await loadTasks()
  }catch(e){console.error(e);$("loginError").textContent="Couldn't reach the server."}
 }
 
-$("signOutBtn").onclick=()=>{token=null;user=null;tasks=[];$("appScreen").style.display="none";$("loginScreen").style.display="flex";$("password").value=""};
+function showChangePasswordScreen(){
+ $("loginScreen").style.display="none";
+ $("appScreen").style.display="none";
+ $("changePasswordScreen").style.display="flex";
+ $("newPassword").value="";
+ $("confirmPassword").value="";
+ $("changePasswordError").textContent="";
+ $("newPassword").focus();
+}
+
+$("changePasswordBtn").onclick=changePassword;
+$("confirmPassword").onkeydown=e=>{if(e.key==="Enter")changePassword()};
+
+async function changePassword(){
+ const newPassword=$("newPassword").value;
+ const confirmPassword=$("confirmPassword").value;
+ const err=$("changePasswordError");
+ err.textContent="";
+
+ if(newPassword.length<8){err.textContent="Password must be at least 8 characters.";return}
+ if(newPassword!==confirmPassword){err.textContent="The two passwords do not match.";return}
+
+ $("changePasswordBtn").disabled=true;
+ $("changePasswordBtn").textContent="Saving...";
+
+ try{
+  const r=await fetch(`${API}/api/auth/change-password`,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    Authorization:`Bearer ${token}`
+   },
+   body:JSON.stringify({newPassword})
+  });
+  const d=await r.json();
+
+  if(!r.ok){err.textContent=d.error||"Couldn't change password.";return}
+
+  user={...user,...d.user,must_change_password:false};
+  $("changePasswordScreen").style.display="none";
+  $("appScreen").style.display="block";
+  $("whoName").textContent=user.name;
+  toast("Password changed ✓");
+  await loadTasks();
+ }catch(e){
+  console.error(e);
+  err.textContent="Couldn't reach the server.";
+ }finally{
+  $("changePasswordBtn").disabled=false;
+  $("changePasswordBtn").textContent="Save New Password";
+ }
+}
+
+$("signOutBtn").onclick=()=>{token=null;user=null;tasks=[];$("appScreen").style.display="none";$("changePasswordScreen").style.display="none";$("loginScreen").style.display="flex";$("password").value=""};
 
 $("refreshBtn").onclick=loadTasks;
 $("taskSearch").addEventListener("input", e => {

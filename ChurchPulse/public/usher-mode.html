@@ -76,6 +76,14 @@
     flex-direction: column; /* Fixed: Prevents items from squeezing into a single row */
   }
   #appScreen { display: none; }
+  #changePasswordScreen { display: none; flex-direction: column; }
+  .password-note {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 12px 0 0;
+    text-align: center;
+  }
 
   label {
     display: block;
@@ -251,6 +259,32 @@
   <div class="error-text" id="loginError"></div>
 </div>
 
+<!-- ============ FIRST LOGIN PASSWORD CHANGE ============ -->
+<div class="card" id="changePasswordScreen">
+  <div class="brand">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+      </svg>
+      ChurchPulse
+    </div>
+    <h1>Create Your Password</h1>
+  </div>
+
+  <p class="password-note">
+    You're using a temporary password. Create your own private password before continuing to Usher Mode.
+  </p>
+
+  <label for="newPassword">New password</label>
+  <input type="password" id="newPassword" placeholder="At least 8 characters" autocomplete="new-password" />
+
+  <label for="confirmPassword">Confirm new password</label>
+  <input type="password" id="confirmPassword" placeholder="Repeat your new password" autocomplete="new-password" />
+
+  <button class="btn btn-primary" id="changePasswordBtn">Save New Password</button>
+  <div class="error-text" id="changePasswordError"></div>
+</div>
+
 <!-- ============ ENTRY SCREEN ============ -->
 <div class="card" id="appScreen">
   <div class="topbar">
@@ -335,13 +369,89 @@
 
       authToken = data.token;
       currentUser = data.user;
-      showAppScreen();
+
+      if (currentUser.must_change_password) {
+        showChangePasswordScreen();
+      } else {
+        showAppScreen();
+      }
     } catch (err) {
       errorEl.textContent = "Couldn't reach the server. Check your connection.";
       console.error(err);
     } finally {
       $("loginBtn").disabled = false;
       $("loginBtn").textContent = "Sign In";
+    }
+  }
+
+  function showChangePasswordScreen() {
+    $("loginScreen").style.display = "none";
+    $("appScreen").style.display = "none";
+    $("changePasswordScreen").style.display = "flex";
+    $("newPassword").value = "";
+    $("confirmPassword").value = "";
+    $("changePasswordError").textContent = "";
+    $("newPassword").focus();
+  }
+
+  $("changePasswordBtn").addEventListener("click", handleChangePassword);
+
+  $("confirmPassword").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleChangePassword();
+  });
+
+  async function handleChangePassword() {
+    const newPassword = $("newPassword").value;
+    const confirmPassword = $("confirmPassword").value;
+    const errorEl = $("changePasswordError");
+
+    errorEl.textContent = "";
+
+    if (newPassword.length < 8) {
+      errorEl.textContent = "Password must be at least 8 characters.";
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      errorEl.textContent = "The two passwords do not match.";
+      return;
+    }
+
+    $("changePasswordBtn").disabled = true;
+    $("changePasswordBtn").textContent = "Saving...";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/auth/change-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify({ newPassword }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorEl.textContent = data.error || "Couldn't change password.";
+        return;
+      }
+
+      currentUser = {
+        ...currentUser,
+        ...data.user,
+        must_change_password: false,
+      };
+
+      $("changePasswordScreen").style.display = "none";
+      showToast("Password changed ✓");
+      showAppScreen();
+    } catch (err) {
+      console.error(err);
+      errorEl.textContent = "Couldn't reach the server. Check your connection.";
+    } finally {
+      $("changePasswordBtn").disabled = false;
+      $("changePasswordBtn").textContent = "Save New Password";
     }
   }
 
@@ -359,6 +469,7 @@
     $("tallyCount").textContent = "0";
     $("loginPassword").value = "";
     $("appScreen").style.display = "none";
+    $("changePasswordScreen").style.display = "none";
     $("loginScreen").style.display = "flex";
   });
 

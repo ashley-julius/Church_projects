@@ -1,0 +1,75 @@
+# Infrastructure & Operations Budget: SchoolX & ChurchPulse
+
+A "savvy" deployment strategy avoids over-paying for managed cloud platforms early on without compromising security, speed, or uptime. Hosting two production platforms (**SchoolX** and **ChurchPulse**) simultaneously does **not** mean paying double for infrastructure—provided they are co-located using containerized architecture.
+
+---
+
+## Executive Summary: Comparative Tier Breakdown
+
+| Category | Tier 1: Savvy Shared Stack (Recommended) | Tier 2: Managed PaaS Stack |
+| --- | --- | --- |
+| **Architecture** | Single VPS (4GB–8GB RAM) + Coolify/Docker | Separate Managed App Hosts + Managed DBs |
+| **Fixed Cost (Both Apps)** | **$18.00 – $42.00 / month** | **$75.00 – $140.00 / month** |
+| **Operational Control** | High (Full root control, custom configs) | Low (Zero server maintenance) |
+| **Scaling Ceilings** | Up to ~15,000 daily active users | Near-infinite (auto-scales with bill) |
+| **Target Best Use** | High margin, cost-conscious production | Rapid expansion with dedicated DevOps budget |
+
+---
+
+## Detailed Line-Item Budget (Recommended "Savvy Stack")
+
+This budget runs **both** applications on a single isolated, containerized virtual server with automated off-site backups and zero-cost edge security.
+
+### 1. Fixed Base Infrastructure (Monthly)
+
+| Item | Service Provider | Allocation / Purpose | SchoolX Share | ChurchPulse Share | Total Monthly Cost |
+| --- | --- | --- | --- | --- | --- |
+| **Primary VPS Compute** | Hetzner / DigitalOcean / Linode | 4GB RAM, 2 vCPU, 80GB NVMe SSD (Runs Docker + Coolify) | $7.00 | $7.00 | **$14.00** |
+| **Database Engines** | Self-Hosted PostgreSQL Containers | Isolated DB instances running locally on VPS | $0.00 | $0.00 | **$0.00** *(Included)* |
+| **Media & File Storage** | Cloudflare R2 | Student/Church uploads, documents, media (10GB Free + $0 Egress) | $1.00 | $1.00 | **$2.00** |
+| **Off-Site DB Backups** | Backblaze B2 / AWS S3 Glacier | Daily automated database dumps & encrypted snapshots | $1.00 | $1.00 | **$2.00** |
+| **Domain Registrations** | Namecheap / Porkbun | 2x Custom Domains (`.org` / `.com`) ~$18/yr each | $1.50 | $1.50 | **$3.00** *(Annualized)* |
+| **Edge WAF & SSL** | Cloudflare (Free Tier) | Automated SSL certificates, DDoS protection, CDN caching | $0.00 | $0.00 | **$0.00** |
+| **Uptime Monitoring** | Better Stack / Uptime Kuma | 1-minute interval health checks with SMS/Email alerts | $0.00 | $0.00 | **$0.00** *(Free Tier)* |
+| **Subtotal (Fixed)** |  |  | **$10.50** | **$10.50** | **$21.00 / mo** |
+
+---
+
+### 2. Variable Communication & Operational Add-Ons
+
+Both applications rely on outbound notifications (e.g., student reports, attendance updates, event reminders, tithe receipts). These costs scale directly with usage.
+
+| Item | Recommended Provider | Usage Estimate | Monthly Budget Buffer |
+| --- | --- | --- | --- |
+| **Transactional Email** | Resend / Brevo | Up to 3,000 emails/mo (Free Tier) | **$0.00 – $15.00** |
+| **WhatsApp / SMS Gateway** | Twilio / Africa's Talking | Pay-per-message (Attendance, Receipts, Announcements) | **$15.00 – $35.00** |
+| **Subtotal (Variable)** |  |  | **$15.00 – $50.00 / mo** |
+
+---
+
+## Annual Financial Projection
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                 SAVVY BUDGET SUMMARY (USD)                  │
+├────────────────────────┬──────────────────┬─────────────────┤
+│ Line Item              │ Monthly Baseline │ Annualized      │
+├────────────────────────┼──────────────────┼─────────────────┤
+│ Fixed Infrastructure   │ $21.00           │ $252.00         │
+│ Variable Buffer (APIs) │ $25.00           │ $300.00         │
+│ Contingency (15%)      │ $7.00            │ $84.00          │
+├────────────────────────┼──────────────────┼─────────────────┤
+│ TOTAL ESTIMATED BUDGET │ $53.00 / month   │ $636.00 / year  │
+└────────────────────────┴──────────────────┴─────────────────┤
+                       (Split 50/50: ~$26.50/mo per app)
+
+```
+
+---
+
+## 4 Strategic Recommendations to Keep Costs Low
+
+1. **Avoid Database-as-a-Service (DBaaS) Early On:** Managed PostgreSQL instances (like Supabase or Managed DigitalOcean DB) cost ~$15–$25/month *per app*. Running PostgreSQL inside Docker containers on your VPS saves you **~$30–$50/month** immediately.
+2. **Leverage Cloudflare R2 for Zero-Egress Storage:** Traditional AWS S3 charges you every time users download media or files. Cloudflare R2 has zero egress fees and a generous free tier (10 GB storage, 10 million reads/mo).
+3. **Automate DB Backups to Off-Site Cold Storage:** Use an automated cron job or Coolify’s built-in backup utility to push database dumps directly to Backblaze B2 or AWS S3 Glacier. This costs pennies per month while ensuring 100% disaster recovery capability.
+4. **Cap WhatsApp/SMS Spending:** Set strict daily rate limits in your application code for WhatsApp and SMS webhooks to prevent run-away API bills during high-activity periods.

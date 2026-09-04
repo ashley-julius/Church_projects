@@ -4,8 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ChurchPulse — Admin Console</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --bg: #0A1420;
@@ -20,189 +22,1243 @@
     --text-primary: #F2EFE6;
     --text-muted: #8DA0BD;
   }
-  * { box-sizing: border-box; }
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    margin: 0; min-height: 100vh; background: var(--bg);
-    background-image: radial-gradient(circle at 50% 0%, #16233A 0%, var(--bg) 60%);
-    color: var(--text-primary); font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 0%, #16233A 0%, var(--bg) 60%);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
-  .display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
 
-  /* ---------- Login ---------- */
-  #loginScreen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
-  #appScreen { display: none; }
+  .display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  #loginScreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  #appScreen {
+    display: none;
+  }
+
   .login-card {
-    width: 100%; max-width: 420px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px 32px;
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 24px 32px;
   }
-  .brand { text-align: center; margin-bottom: 4px; }
+
+  .brand {
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
   .brand .mark {
-    display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
-    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
-  .brand .mark svg { width: 16px; height: 16px; }
-  .brand h1 { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; margin: 6px 0 0; }
-  label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin: 18px 0 8px; }
-  label:first-of-type { margin-top: 28px; }
-  input[type="text"], input[type="tel"], input[type="password"] {
-    width: 100%; padding: 16px; font-size: 16px; font-family: inherit;
-    background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
-    color: var(--text-primary); outline: none; transition: border-color 0.15s ease;
+
+  .brand .mark svg {
+    width: 16px;
+    height: 16px;
   }
-  input::placeholder { color: #5A6C89; }
-  input:focus { border-color: var(--accent); }
+
+  .brand h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 6px 0 0;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 18px 0 8px;
+  }
+
+  label:first-of-type {
+    margin-top: 28px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="password"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input::placeholder {
+    color: #5A6C89;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+  }
+
   select {
-    width: 100%; padding: 16px; font-size: 16px; font-family: inherit;
-    background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
-    color: var(--text-primary); outline: none; appearance: none;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%238DA0BD" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
-    background-repeat: no-repeat; background-position: right 14px center;
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    outline: none;
+    appearance: none;
+    background-image:
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%238DA0BD" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 14px center;
   }
+
   .btn {
-    padding: 15px 20px; font-family: inherit; font-size: 15px; font-weight: 700;
-    border: none; border-radius: 12px; cursor: pointer;
+    padding: 15px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
     transition: transform 0.08s ease, filter 0.15s ease;
   }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary { background: var(--accent); color: #241a05; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-block { width: 100%; margin-top: 24px; padding: 18px; font-size: 17px; }
-  .error-text { color: var(--danger); font-size: 14px; margin-top: 14px; text-align: center; min-height: 18px; }
 
-  /* ---------- App shell ---------- */
-  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
-  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
-  .topbar .who { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-  .topbar .who span { display: block; font-size: 20px; color: var(--text-primary); font-family: 'Space Grotesk', sans-serif; margin-top: 2px; }
-  .signout { background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #241a05;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-block {
+    width: 100%;
+    margin-top: 24px;
+    padding: 18px;
+    font-size: 17px;
+  }
+
+  .error-text {
+    color: var(--danger);
+    font-size: 14px;
+    margin-top: 14px;
+    text-align: center;
+    min-height: 18px;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 18px 60px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .topbar .who {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .topbar .who span {
+    display: block;
+    font-size: 20px;
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', sans-serif;
+    margin-top: 2px;
+  }
+
+  .signout {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
 
   .section-title {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-muted); margin: 30px 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 30px 0 12px;
   }
-  .section-title:first-of-type { margin-top: 0; }
 
-  /* ---------- Add staff form (card) ---------- */
+  .analytics-section {
+    margin: 10px 0 36px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 4px 0 0;
+    font-size: 24px;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: #8db8f8;
+  }
+
+  .icon-button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .analytics-card {
+    padding: 20px;
+    border: 1px solid #29415f;
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .analytics-label {
+    font-size: 14px;
+    color: #91acd0;
+  }
+
+  .analytics-card strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 32px;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .analytics-card small {
+    color: #91acd0;
+  }
+
+  .analytics-card.success strong {
+    color: var(--success);
+  }
+
+  .analytics-card.warning strong {
+    color: #f5ad2e;
+  }
+
+  .analytics-card.danger strong {
+    color: #ff7c72;
+  }
+
+  .analytics-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .analytics-panel {
+    padding: 20px;
+    border: 1px solid #29415f;
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .analytics-panel h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0 0 14px;
+  }
+
+  .analytics-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #223954;
+  }
+
+  .analytics-row:last-child {
+    border-bottom: 0;
+  }
+
+  .analytics-value {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .performance-rate {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--success);
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .insight-card {
+    padding: 20px;
+    border: 1px solid #29415f;
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .insight-card strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 26px;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .insight-card small {
+    color: var(--text-muted);
+  }
+
+  .attention-card strong {
+    color: #ff7c72;
+  }
+
   .form-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
   }
-  .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .form-row > div { flex: 1; min-width: 140px; }
-  .form-row label, .form-card > label { margin: 14px 0 6px; }
-  .form-row label:first-child, .form-card > label:first-child { margin-top: 0; }
 
-  /* ---------- Staff list ---------- */
+  .form-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .form-row > div {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .form-row label,
+  .form-card > label {
+    margin: 14px 0 6px;
+  }
+
+  .form-row label:first-child,
+  .form-card > label:first-child {
+    margin-top: 0;
+  }
+
   .staff-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
-  .staff-card.inactive { opacity: 0.5; }
+
+  .staff-card.inactive {
+    opacity: 0.5;
+  }
+
   .staff-avatar {
-    width: 40px; height: 40px; border-radius: 50%; background: var(--surface-raised);
-    display: flex; align-items: center; justify-content: center; font-weight: 700;
-    color: var(--accent); flex-shrink: 0; font-family: 'Space Grotesk', sans-serif;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    font-family: 'Space Grotesk', sans-serif;
   }
-  .staff-info { flex: 1; min-width: 0; }
-  .staff-info .name { font-weight: 700; font-size: 15px; margin: 0; }
-  .staff-info .meta { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; }
+
+  .staff-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .staff-info .name {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .staff-info .meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
   .role-badge {
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-    padding: 4px 10px; border-radius: 999px; flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
   }
-  .role-badge.admin { background: #3A2E14; color: var(--accent); }
-  .role-badge.shepherd { background: #16332A; color: var(--success); }
-  .role-badge.usher { background: var(--surface-raised); color: var(--text-muted); }
-  .staff-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+  .role-badge.admin {
+    background: #3A2E14;
+    color: var(--accent);
+  }
+
+  .role-badge.shepherd {
+    background: #16332A;
+    color: var(--success);
+  }
+
+  .role-badge.usher {
+    background: var(--surface-raised);
+    color: var(--text-muted);
+  }
+
+  .staff-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
   .icon-btn {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
-    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; color: var(--text-muted); transition: all 0.12s ease;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
   }
-  .icon-btn:hover { color: var(--text-primary); }
-  .icon-btn svg { width: 16px; height: 16px; }
 
-  /* ---------- Visitor assignment list ---------- */
+  .icon-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .visitor-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 14px 16px; margin-bottom: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
   }
-  .visitor-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .visitor-top .name { font-weight: 700; font-size: 15px; margin: 0; }
-  .visitor-top .date { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-  .visitor-meta { font-size: 13px; color: var(--text-muted); margin: 2px 0 10px; }
-  .assign-row { display: flex; gap: 8px; align-items: center; }
-  .assign-row select { padding: 10px 12px; font-size: 14px; }
-  .assign-row .btn { padding: 10px 16px; font-size: 13px; }
 
-  .empty-state { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: 14px; }
+  .visitor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .visitor-top .name {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .visitor-top .date {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .visitor-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 2px 0 10px;
+  }
+
+  .assign-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .assign-row select {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .assign-row .btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+
+  .journey-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #315074;
+    background: #172941;
+    color: #9fc4ff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .journey-btn:hover {
+    background: #1b3150;
+    color: #ffffff;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(3, 10, 18, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 36px 18px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .journey-modal {
+    width: min(860px, 100%);
+    background: #101f33;
+    border: 1px solid #2b4465;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+    overflow: hidden;
+  }
+
+  .journey-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 22px 24px;
+    border-bottom: 1px solid #243b59;
+  }
+
+  .journey-kicker {
+    margin: 0 0 4px;
+    color: #8db8f8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
+  .journey-header h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+  }
+
+  .journey-phone {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .modal-close {
+    border: 1px solid #29415f;
+    background: #0a1420;
+    color: #c4d3e8;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .journey-body {
+    padding: 22px 24px 28px;
+  }
+
+  .journey-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .journey-stat {
+    background: #14243a;
+    border: 1px solid #29415f;
+    border-radius: 13px;
+    padding: 14px;
+  }
+
+  .journey-stat span {
+    display: block;
+    color: #8da0bd;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .journey-stat strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    color: #f2efe6;
+  }
+
+  .journey-stat.converted strong {
+    color: #4caf7d;
+  }
+
+  .journey-section {
+    margin-top: 18px;
+  }
+
+  .journey-section h3 {
+    margin: 0 0 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+  }
+
+  .journey-current {
+    padding: 14px 16px;
+    border-radius: 13px;
+    border: 1px solid #29415f;
+    background: #14243a;
+    color: #cbd8e9;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #29415f;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 16px 12px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e3a335;
+    box-shadow: 0 0 0 4px #101f33;
+  }
+
+  .timeline-dot.task {
+    background: #4caf7d;
+  }
+
+  .timeline-title {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .timeline-meta {
+    margin-top: 2px;
+    color: #8da0bd;
+    font-size: 12px;
+  }
+
+  .timeline-note {
+    margin-top: 7px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #0c1928;
+    color: #b8c9de;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .task-status {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .task-status.completed {
+    background: #16332a;
+    color: #4caf7d;
+  }
+
+  .task-status.pending,
+  .task-status.overdue {
+    background: #3a2229;
+    color: #ff8c82;
+  }
+
+  .task-status.skipped {
+    background: #26354a;
+    color: #9fb0c7;
+  }
+
+
+  .journey-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .journey-column {
+    border: 1px solid #29415f;
+    border-radius: 14px;
+    background: #122239;
+    padding: 16px;
+  }
+
+  .journey-column h3 {
+    margin: 0 0 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+  }
+
+  .next-action {
+    padding: 12px 0;
+    border-bottom: 1px solid #223954;
+  }
+
+  .next-action:last-child {
+    border-bottom: 0;
+  }
+
+  .next-action-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+
+  .next-action-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .mini-btn {
+    border: 1px solid #315074;
+    background: #0c1928;
+    color: #bcd0e8;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-btn:hover {
+    background: #172941;
+    color: #ffffff;
+  }
+
+  .mini-btn.complete {
+    border-color: #2d7655;
+    color: #63d49a;
+  }
+
+  .mini-btn.skip {
+    border-color: #5d6470;
+    color: #b9c1cc;
+  }
+
+  .task-note-box {
+    display: none;
+    margin-top: 9px;
+  }
+
+  .task-note-box.show {
+    display: block;
+  }
+
+  .task-note-box textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    border: 1.5px solid #29415f;
+    border-radius: 9px;
+    background: #08131f;
+    color: #f2efe6;
+    padding: 10px 11px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    outline: none;
+  }
+
+  .task-note-box textarea:focus {
+    border-color: #e3a335;
+  }
+
+  .task-note-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 7px;
+  }
+
+  .next-action-date {
+    margin-top: 4px;
+    color: #8da0bd;
+    font-size: 12px;
+  }
+
+  .pastoral-note-form {
+    border: 1px solid #29415f;
+    border-radius: 14px;
+    background: #122239;
+    padding: 16px;
+  }
+
+  .pastoral-note-form textarea {
+    width: 100%;
+    min-height: 92px;
+    resize: vertical;
+    border: 1.5px solid #29415f;
+    border-radius: 11px;
+    background: #0a1420;
+    color: #f2efe6;
+    padding: 12px 14px;
+    font: inherit;
+    line-height: 1.5;
+    outline: none;
+  }
+
+  .pastoral-note-form textarea:focus {
+    border-color: #e3a335;
+  }
+
+  .note-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .note-list {
+    margin-top: 12px;
+  }
+
+  .pastoral-note {
+    border: 1px solid #29415f;
+    background: #0d1b2b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .pastoral-note:last-child {
+    margin-bottom: 0;
+  }
+
+  .pastoral-note-text {
+    color: #d4dfec;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+
+  .pastoral-note-meta {
+    margin-top: 7px;
+    color: #7f95b2;
+    font-size: 11px;
+  }
+
+  @media (max-width: 720px) {
+    .journey-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .journey-loading,
+  .journey-error {
+    padding: 40px 15px;
+    text-align: center;
+    color: #8da0bd;
+  }
+
+  .journey-error {
+    color: #ff8c82;
+  }
+
+  @media (max-width: 680px) {
+    .journey-summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journey-header,
+    .journey-body {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
 
   .toast {
-    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: var(--success); color: #0d1f16; font-weight: 700; font-size: 14px;
-    padding: 14px 22px; border-radius: 12px; opacity: 0; pointer-events: none;
-    transition: all 0.25s ease; white-space: nowrap; z-index: 10; max-width: 90vw; text-align: center;
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--success);
+    color: #0d1f16;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    z-index: 10;
+    max-width: 90vw;
+    text-align: center;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* ---------- New-password reveal modal (simple inline banner) ---------- */
-  .credential-banner {
-    background: var(--surface-raised); border: 1.5px solid var(--accent);
-    border-radius: 14px; padding: 16px; margin-bottom: 16px; display: none;
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
-  .credential-banner.show { display: block; }
-  .credential-banner .label { font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
-  .credential-banner .value { font-family: 'Space Grotesk', monospace; font-size: 18px; color: var(--accent); margin-top: 6px; word-break: break-all; }
-  .credential-banner .hint { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
-  .credential-banner .dismiss { margin-top: 12px; }
+
+  .credential-banner {
+    background: var(--surface-raised);
+    border: 1.5px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .credential-banner.show {
+    display: block;
+  }
+
+  .credential-banner .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .credential-banner .value {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 18px;
+    color: var(--accent);
+    margin-top: 6px;
+    word-break: break-all;
+  }
+
+  .credential-banner .hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+
+  .trend-grid { display:grid; gap:16px; margin-top:16px; }
+  .trend-panel { padding:20px; border:1px solid #29415f; border-radius:16px; background:var(--surface); overflow:hidden; }
+  .trend-panel h3 { font-family:'Space Grotesk',sans-serif; margin:0; font-size:18px; }
+  .trend-subtitle { margin:5px 0 16px; color:var(--text-muted); font-size:12px; }
+  .trend-chart { width:100%; min-height:230px; }
+  .trend-chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart-grid-line { stroke:#223954; stroke-width:1; }
+  .chart-axis-text { fill:#8DA0BD; font-size:10px; font-family:'Inter',sans-serif; }
+  .chart-line { fill:none; stroke:#E3A335; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .chart-line.followup { stroke:#4CAF7D; }
+  .chart-area { fill:rgba(227,163,53,.08); }
+  .chart-area.followup { fill:rgba(76,175,125,.08); }
+  .chart-dot { fill:#E3A335; }
+  .chart-dot.followup { fill:#4CAF7D; }
+  .chart-empty { color:var(--text-muted); padding:44px 0; text-align:center; font-size:13px; }
+
+  @media (max-width: 800px) {
+    .analytics-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-panels {
+      grid-template-columns: 1fr;
+    }
+
+    .insight-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .analytics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
+
 <body>
 
-<!-- ============ LOGIN SCREEN ============ -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="brand">
       <div class="mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2v20M2 12h20" stroke-linecap="round"/>
+        </svg>
         ChurchPulse
       </div>
       <h1>Admin Console</h1>
     </div>
+
     <label for="loginPhone">Phone</label>
-    <input type="tel" id="loginPhone" placeholder="+232 XX XXX XXXX" autocomplete="tel" />
+    <input type="tel" id="loginPhone" placeholder="+232 XX XXX XXXX" />
+
     <label for="loginPassword">Password</label>
-    <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+    <input type="password" id="loginPassword" placeholder="••••••••" />
+
     <button class="btn btn-primary btn-block" id="loginBtn">Sign In</button>
     <div class="error-text" id="loginError"></div>
   </div>
 </div>
 
-<!-- ============ APP SCREEN ============ -->
 <div id="appScreen">
   <div class="wrap">
     <div class="topbar">
-      <div class="who">Admin Console<span id="whoName"></span></div>
+      <div class="who">
+        Admin Console
+        <span id="whoName"></span>
+      </div>
       <button class="signout" id="signOutBtn">Sign out</button>
     </div>
+
+    <section class="analytics-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CHURCH GROWTH</p>
+          <h2>Growth Overview</h2>
+        </div>
+        <button id="refreshAnalytics" class="icon-button" type="button">↻</button>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <span class="analytics-label">Total Visitors</span>
+          <strong id="totalVisitors">—</strong>
+          <small>All recorded visitors</small>
+        </div>
+
+        <div class="analytics-card">
+          <span class="analytics-label">This Month</span>
+          <strong id="visitorsThisMonth">—</strong>
+          <small>Visitors this month</small>
+        </div>
+
+        <div class="analytics-card">
+          <span class="analytics-label">Last 7 Days</span>
+          <strong id="visitorsLast7Days">—</strong>
+          <small>Recent visitors</small>
+        </div>
+
+        <div class="analytics-card warning">
+          <span class="analytics-label">Unassigned</span>
+          <strong id="unassignedVisitors">—</strong>
+          <small>Need a shepherd</small>
+        </div>
+
+        <div class="analytics-card success">
+          <span class="analytics-label">Completed</span>
+          <strong id="completedTasks">—</strong>
+          <small>Follow-ups completed</small>
+        </div>
+
+        <div class="analytics-card danger">
+          <span class="analytics-label">Overdue</span>
+          <strong id="overdueTasks">—</strong>
+          <small>Need attention</small>
+        </div>
+      </div>
+
+      <div class="analytics-panels">
+        <div class="analytics-panel">
+          <h3>Visitor Sources</h3>
+          <div id="sourceBreakdown"></div>
+        </div>
+
+        <div class="analytics-panel">
+          <h3>Shepherd Performance</h3>
+          <div id="shepherdPerformance"></div>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-card">
+          <span class="analytics-label">Weekly Growth</span>
+          <strong id="weeklyGrowth">—</strong>
+          <small id="weeklyGrowthText">Comparing this week to last week</small>
+        </div>
+
+        <div class="insight-card">
+          <span class="analytics-label">Top Visitor Source</span>
+          <strong id="topSource">—</strong>
+          <small id="topSourceText">Strongest outreach channel</small>
+        </div>
+
+        <div class="insight-card attention-card">
+          <span class="analytics-label">Needs Attention</span>
+          <strong id="attentionTotal">—</strong>
+          <small id="attentionText">Visitors and follow-ups requiring action</small>
+        </div>
+
+        <div class="insight-card">
+          <span class="analytics-label">Top Performing Shepherd</span>
+          <strong id="topShepherd">—</strong>
+          <small id="topShepherdText">Highest completion rate</small>
+        </div>
+
+        <div class="insight-card">
+          <span class="analytics-label">Visitor Conversion</span>
+          <strong id="visitorConversion">—</strong>
+          <small id="visitorConversionText">Visitors who came back again</small>
+        </div>
+      </div>
+
+      <div class="trend-grid">
+        <div class="trend-panel">
+          <h3>30-Day Visitor Trend</h3>
+          <p class="trend-subtitle">Daily visitors recorded during the last 30 days</p>
+          <div id="visitorTrendChart" class="trend-chart"></div>
+        </div>
+
+        <div class="trend-panel">
+          <h3>Follow-up Completion Trend</h3>
+          <p class="trend-subtitle">Follow-ups completed during the last 30 days</p>
+          <div id="followupTrendChart" class="trend-chart"></div>
+        </div>
+      </div>
+    </section>
 
     <div class="credential-banner" id="credBanner">
       <div class="label">New staff password (shown once)</div>
       <div class="value" id="credValue"></div>
-      <div class="hint">Share this with them directly — it won't be shown again. They can use it to sign in to Usher Mode or the Shepherd Dashboard.</div>
-      <button class="btn btn-primary dismiss" id="credDismiss">Got it</button>
+      <div class="hint">
+        Share this with them directly. They can use it to sign in
+        to Usher Mode or the Shepherd Dashboard.
+      </div>
+      <button class="btn btn-primary" id="credDismiss" style="margin-top:12px;">Got it</button>
     </div>
 
     <div class="section-title">Add Staff Member</div>
+
     <div class="form-card">
       <label for="newName">Full name</label>
       <input type="text" id="newName" placeholder="e.g. Mohamed Kargbo" />
+
       <div class="form-row">
         <div>
           <label for="newPhone">Phone</label>
           <input type="tel" id="newPhone" placeholder="+232 XX XXX XXXX" />
         </div>
+
         <div>
           <label for="newRole">Role</label>
           <select id="newRole">
@@ -212,7 +1268,11 @@
           </select>
         </div>
       </div>
-      <button class="btn btn-primary" id="addStaffBtn" style="margin-top:16px;">Add Staff Member</button>
+
+      <button class="btn btn-primary" id="addStaffBtn" style="margin-top:16px;">
+        Add Staff Member
+      </button>
+
       <div class="error-text" id="addStaffError"></div>
     </div>
 
@@ -224,95 +1284,404 @@
   </div>
 </div>
 
+
+<div class="modal-backdrop" id="journeyModal" aria-hidden="true">
+  <div class="journey-modal" role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
+    <div class="journey-header">
+      <div>
+        <p class="journey-kicker">VISITOR JOURNEY</p>
+        <h2 id="journeyTitle">Visitor Profile</h2>
+        <p class="journey-phone" id="journeyPhone"></p>
+      </div>
+      <button class="modal-close" id="journeyClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="journey-body" id="journeyBody">
+      <div class="journey-loading">Loading visitor journey…</div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-  const API_BASE_URL = "http://localhost:4000";
+const API_BASE_URL = "http://localhost:4000";
 
-  let authToken = null;
-  let currentUser = null;
-  let staff = [];
-  let visitors = [];
+let authToken = null;
+let currentUser = null;
+let staff = [];
+let visitors = [];
 
-  const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
-  // ---------- Login ----------
-  $("loginBtn").addEventListener("click", handleLogin);
-  $("loginPassword").addEventListener("keydown", (e) => { if (e.key === "Enter") handleLogin(); });
+$("loginBtn").addEventListener("click", handleLogin);
 
-  async function handleLogin() {
-    const phone = $("loginPhone").value.trim();
-    const password = $("loginPassword").value;
-    const errorEl = $("loginError");
-    errorEl.textContent = "";
-    if (!phone || !password) { errorEl.textContent = "Enter both phone and password."; return; }
+$("loginPassword").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    handleLogin();
+  }
+});
 
-    $("loginBtn").disabled = true;
-    $("loginBtn").textContent = "Signing in...";
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, password }),
-      });
-      const data = await res.json();
-      if (!res.ok) { errorEl.textContent = data.error || "Sign in failed."; return; }
-      if (data.user.role !== "admin") { errorEl.textContent = "Only admins can access the console."; return; }
+async function handleLogin() {
+  const phone = $("loginPhone").value.trim();
+  const password = $("loginPassword").value;
+  const errorEl = $("loginError");
 
-      authToken = data.token;
-      currentUser = data.user;
-      showAppScreen();
-      loadAll();
-    } catch (err) {
-      errorEl.textContent = "Couldn't reach the server. Check your connection.";
-      console.error(err);
-    } finally {
-      $("loginBtn").disabled = false;
-      $("loginBtn").textContent = "Sign In";
+  errorEl.textContent = "";
+
+  if (!phone || !password) {
+    errorEl.textContent = "Enter both phone and password.";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Signing in...";
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        phone,
+        password
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      errorEl.textContent = data.error || "Sign in failed.";
+      return;
     }
+
+    if (data.user.role !== "admin") {
+      errorEl.textContent = "Only admins can access the console.";
+      return;
+    }
+
+    authToken = data.token;
+    currentUser = data.user;
+
+    showAppScreen();
+    await loadAll();
+
+  } catch (err) {
+    errorEl.textContent = "Couldn't reach the server. Check your connection.";
+    console.error(err);
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Sign In";
+  }
+}
+
+function showAppScreen() {
+  $("loginScreen").style.display = "none";
+  $("appScreen").style.display = "block";
+  $("whoName").textContent = currentUser.name;
+}
+
+$("signOutBtn").addEventListener("click", () => {
+  authToken = null;
+  currentUser = null;
+  staff = [];
+  visitors = [];
+
+  $("loginPassword").value = "";
+  $("appScreen").style.display = "none";
+  $("loginScreen").style.display = "flex";
+});
+
+async function loadAll() {
+  await Promise.all([
+    loadStaff(),
+    loadVisitors(),
+    loadAnalytics()
+  ]);
+}
+
+async function loadAnalytics() {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/analytics/overview`,
+      {
+        headers: {
+          Authorization: `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      console.error("Analytics error:", data);
+      return;
+    }
+
+    $("totalVisitors").textContent = data.visitors.total_visitors ?? 0;
+    $("visitorsThisMonth").textContent = data.visitors.visitors_this_month ?? 0;
+    $("visitorsLast7Days").textContent = data.visitors.visitors_last_7_days ?? 0;
+    $("unassignedVisitors").textContent = data.visitors.unassigned_visitors ?? 0;
+    $("completedTasks").textContent = data.tasks.completed_tasks ?? 0;
+    $("overdueTasks").textContent = data.tasks.overdue_tasks ?? 0;
+
+    $("sourceBreakdown").innerHTML =
+      data.sources?.length
+        ? data.sources
+            .map((item) => `
+              <div class="analytics-row">
+                <span>${formatSource(item.source)}</span>
+                <span class="analytics-value">${item.total}</span>
+              </div>
+            `)
+            .join("")
+        : `
+          <div class="empty-state">
+            No visitor data yet.
+          </div>
+        `;
+
+    $("shepherdPerformance").innerHTML =
+      data.shepherds?.length
+        ? data.shepherds
+            .map((shepherd) => {
+              const total = Number(shepherd.total_tasks || 0);
+              const completed = Number(shepherd.completed_tasks || 0);
+              const rate =
+                total > 0
+                  ? Math.round((completed / total) * 100)
+                  : 0;
+
+              return `
+                <div class="analytics-row">
+                  <div>
+                    <strong>${escapeHtml(shepherd.name)}</strong>
+
+                    <div style="
+                      font-size:12px;
+                      color:var(--text-muted);
+                      margin-top:3px;
+                    ">
+                      ${completed} completed ·
+                      ${shepherd.overdue_tasks} overdue
+                    </div>
+
+                    <div class="performance-rate">
+                      ${rate}% completion
+                    </div>
+                  </div>
+
+                  <span class="analytics-value">
+                    ${total}
+                  </span>
+                </div>
+              `;
+            })
+            .join("")
+        : `
+          <div class="empty-state">
+            No shepherd data yet.
+          </div>
+        `;
+
+    const thisWeek = Number(data.weekly?.this_week || 0);
+    const lastWeek = Number(data.weekly?.last_week || 0);
+
+    let growthPercent = 0;
+
+    if (lastWeek > 0) {
+      growthPercent =
+        Math.round(
+          ((thisWeek - lastWeek) / lastWeek) * 100
+        );
+    } else if (thisWeek > 0) {
+      growthPercent = 100;
+    }
+
+    $("weeklyGrowth").textContent =
+      growthPercent >= 0
+        ? `+${growthPercent}%`
+        : `${growthPercent}%`;
+
+    $("weeklyGrowthText").textContent =
+      `${thisWeek} this week · ${lastWeek} last week`;
+
+    const topSource = data.sources?.[0];
+
+    $("topSource").textContent =
+      topSource
+        ? formatSource(topSource.source)
+        : "No data";
+
+    $("topSourceText").textContent =
+      topSource
+        ? `${topSource.total} visitors`
+        : "No visitor source data";
+
+    const attentionTotal =
+      Number(data.visitors.unassigned_visitors || 0) +
+      Number(data.tasks.overdue_tasks || 0);
+
+    $("attentionTotal").textContent = attentionTotal;
+
+    $("attentionText").textContent =
+      `${data.visitors.unassigned_visitors} unassigned · ${data.tasks.overdue_tasks} overdue`;
+
+    const topShepherd = data.insights?.top_shepherd;
+
+    $("topShepherd").textContent =
+      topShepherd?.name || "No data";
+
+    $("topShepherdText").textContent =
+      topShepherd
+        ? `${topShepherd.completion_rate}% completion · ${topShepherd.completed_tasks} completed`
+        : "No completed shepherd tasks yet";
+
+    const conversion = Number(data.insights?.visitor_conversion_rate || 0);
+    const repeatPeople = Number(data.insights?.repeat_people || 0);
+    const uniquePeople = Number(data.insights?.unique_people || 0);
+
+    $("visitorConversion").textContent = `${conversion}%`;
+    $("visitorConversionText").textContent =
+      `${repeatPeople} of ${uniquePeople} unique visitors returned`;
+
+    renderTrendChart("visitorTrendChart", data.trends?.visitors || [], "visitors");
+    renderTrendChart("followupTrendChart", data.trends?.followups || [], "followup");
+
+  } catch (err) {
+    console.error("Load analytics failed:", err);
+  }
+}
+
+
+function renderTrendChart(containerId, rows, kind) {
+  const container = $(containerId);
+  if (!container) return;
+
+  if (!Array.isArray(rows) || rows.length === 0) {
+    container.innerHTML = `<div class="chart-empty">No trend data available yet.</div>`;
+    return;
   }
 
-  function showAppScreen() {
-    $("loginScreen").style.display = "none";
-    $("appScreen").style.display = "block";
-    $("whoName").textContent = currentUser.name;
-  }
+  const width = 700, height = 230;
+  const pad = { top:18, right:18, bottom:38, left:36 };
+  const values = rows.map(r => Number(r.total || 0));
+  const maxValue = Math.max(1, ...values);
+  const plotWidth = width - pad.left - pad.right;
+  const plotHeight = height - pad.top - pad.bottom;
 
-  $("signOutBtn").addEventListener("click", () => {
-    authToken = null; currentUser = null; staff = []; visitors = [];
-    $("loginPassword").value = "";
-    $("appScreen").style.display = "none";
-    $("loginScreen").style.display = "flex";
-  });
+  const x = i => pad.left + (rows.length === 1 ? plotWidth/2 : (i/(rows.length-1))*plotWidth);
+  const y = v => pad.top + plotHeight - (Number(v || 0)/maxValue)*plotHeight;
 
-  async function loadAll() {
-    await Promise.all([loadStaff(), loadVisitors()]);
-  }
+  const points = rows.map((r,i) => `${x(i).toFixed(2)},${y(r.total).toFixed(2)}`).join(" ");
+  const baselineY = pad.top + plotHeight;
+  const areaPoints = `${pad.left},${baselineY} ${points} ${pad.left + plotWidth},${baselineY}`;
 
-  // ---------- Add staff ----------
-  $("addStaffBtn").addEventListener("click", async () => {
+  const gridValues = [maxValue, Math.round(maxValue/2), 0];
+  const gridLines = gridValues.map(v => {
+    const gy = y(v);
+    return `
+      <line class="chart-grid-line" x1="${pad.left}" y1="${gy}" x2="${pad.left + plotWidth}" y2="${gy}" />
+      <text class="chart-axis-text" x="${pad.left - 8}" y="${gy + 3}" text-anchor="end">${v}</text>
+    `;
+  }).join("");
+
+  const idxs = [0,7,14,21,rows.length-1].filter((v,i,a) => v >= 0 && v < rows.length && a.indexOf(v) === i);
+  const dateLabels = idxs.map(i => {
+    const d = new Date(`${rows[i].day}T00:00:00`);
+    const label = d.toLocaleDateString([], { month:"short", day:"numeric" });
+    const anchor = i === 0 ? "start" : (i === rows.length - 1 ? "end" : "middle");
+    return `<text class="chart-axis-text" x="${x(i)}" y="${height - 12}" text-anchor="${anchor}">${label}</text>`;
+  }).join("");
+
+  const follow = kind === "followup";
+  const dots = rows.map((r,i) => {
+    const v = Number(r.total || 0);
+    if (!v) return "";
+    return `<circle class="chart-dot${follow ? " followup" : ""}" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>${escapeHtml(r.day)}: ${v}</title></circle>`;
+  }).join("");
+
+  container.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}" role="img">
+      ${gridLines}
+      <polygon class="chart-area${follow ? " followup" : ""}" points="${areaPoints}" />
+      <polyline class="chart-line${follow ? " followup" : ""}" points="${points}" />
+      ${dots}
+      ${dateLabels}
+    </svg>
+  `;
+}
+
+function formatSource(source) {
+  return String(source || "unknown")
+    .replace(/_/g, " ")
+    .replace(
+      /\b\w/g,
+      (char) => char.toUpperCase()
+    );
+}
+
+$("refreshAnalytics")
+  ?.addEventListener(
+    "click",
+    loadAnalytics
+  );
+
+$("addStaffBtn").addEventListener(
+  "click",
+  async () => {
     const name = $("newName").value.trim();
     const phone = $("newPhone").value.trim();
     const role = $("newRole").value;
     const errorEl = $("addStaffError");
+
     errorEl.textContent = "";
 
-    if (!name || !phone) { errorEl.textContent = "Enter a name and phone number."; return; }
+    if (!name || !phone) {
+      errorEl.textContent = "Enter a name and phone number.";
+      return;
+    }
 
     $("addStaffBtn").disabled = true;
     $("addStaffBtn").textContent = "Adding...";
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },
-        body: JSON.stringify({ name, phone, role }),
-      });
-      const data = await res.json();
-      if (!res.ok) { errorEl.textContent = data.error || "Couldn't add staff member."; return; }
 
-      $("newName").value = ""; $("newPhone").value = ""; $("newRole").value = "usher";
-      showCredentialBanner(data.temporaryPassword, data.user.phone);
+    try {
+      const res = await fetch(
+        `${API_BASE_URL}/api/users`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authToken}`
+          },
+          body: JSON.stringify({
+            name,
+            phone,
+            role
+          })
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorEl.textContent =
+          data.error || "Couldn't add staff member.";
+        return;
+      }
+
+      $("newName").value = "";
+      $("newPhone").value = "";
+      $("newRole").value = "usher";
+
+      showCredentialBanner(
+        data.temporaryPassword,
+        data.user.phone
+      );
+
       showToast(`${data.user.name} added ✓`);
-      loadStaff();
+      await loadStaff();
+
     } catch (err) {
       errorEl.textContent = "Couldn't reach the server.";
       console.error(err);
@@ -320,147 +1689,849 @@
       $("addStaffBtn").disabled = false;
       $("addStaffBtn").textContent = "Add Staff Member";
     }
-  });
-
-  function showCredentialBanner(password, phone) {
-    $("credValue").textContent = `Phone: ${phone}  ·  Password: ${password}`;
-    $("credBanner").classList.add("show");
   }
-  $("credDismiss").addEventListener("click", () => $("credBanner").classList.remove("show"));
+);
 
-  // ---------- Staff list ----------
-  async function loadStaff() {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/users`, { headers: { Authorization: `Bearer ${authToken}` } });
-      const data = await res.json();
-      if (!res.ok) { if (res.status === 401) $("signOutBtn").click(); return; }
-      staff = data.users;
-      renderStaff();
-    } catch (err) { console.error("Load staff failed:", err); }
-  }
+function showCredentialBanner(password, phone) {
+  $("credValue").textContent =
+    `Phone: ${phone} · Password: ${password}`;
 
-  function renderStaff() {
-    const container = $("staffList");
-    container.innerHTML = "";
-    if (staff.length === 0) {
-      container.innerHTML = `<div class="empty-state">No staff members yet.</div>`;
+  $("credBanner").classList.add("show");
+}
+
+$("credDismiss")
+  .addEventListener(
+    "click",
+    () => $("credBanner").classList.remove("show")
+  );
+
+async function loadStaff() {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/users`,
+      {
+        headers: {
+          Authorization: `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        $("signOutBtn").click();
+      }
       return;
     }
-    staff.forEach((user) => {
-      const card = document.createElement("div");
-      card.className = `staff-card ${user.is_active ? "" : "inactive"}`;
-      const initials = user.name.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-      card.innerHTML = `
-        <div class="staff-avatar">${initials}</div>
-        <div class="staff-info">
-          <p class="name">${user.name}</p>
-          <p class="meta">${user.phone}${user.is_active ? "" : " · deactivated"}</p>
+
+    staff = data.users;
+    renderStaff();
+
+  } catch (err) {
+    console.error("Load staff failed:", err);
+  }
+}
+
+function renderStaff() {
+  const container = $("staffList");
+  container.innerHTML = "";
+
+  if (staff.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        No staff members yet.
+      </div>
+    `;
+    return;
+  }
+
+  staff.forEach((user) => {
+    const card = document.createElement("div");
+
+    card.className =
+      `staff-card ${user.is_active ? "" : "inactive"}`;
+
+    const initials =
+      user.name
+        .split(" ")
+        .map((p) => p[0])
+        .slice(0, 2)
+        .join("")
+        .toUpperCase();
+
+    card.innerHTML = `
+      <div class="staff-avatar">
+        ${initials}
+      </div>
+
+      <div class="staff-info">
+        <p class="name">
+          ${escapeHtml(user.name)}
+        </p>
+
+        <p class="meta">
+          ${escapeHtml(user.phone)}
+          ${user.is_active ? "" : " · deactivated"}
+        </p>
+      </div>
+
+      <div class="role-badge ${user.role}">
+        ${user.role}
+      </div>
+
+      <div class="staff-actions">
+        <div
+          class="icon-btn"
+          title="${user.is_active ? "Deactivate" : "Reactivate"}"
+          data-action="toggle"
+        >
+          ${user.is_active ? iconPause() : iconPlay()}
         </div>
-        <div class="role-badge ${user.role}">${user.role}</div>
-        <div class="staff-actions">
-          <div class="icon-btn" title="${user.is_active ? "Deactivate" : "Reactivate"}" data-action="toggle">
-            ${user.is_active ? iconPause() : iconPlay()}
+      </div>
+    `;
+
+    card
+      .querySelector('[data-action="toggle"]')
+      .addEventListener(
+        "click",
+        () => toggleActive(user)
+      );
+
+    container.appendChild(card);
+  });
+}
+
+async function toggleActive(user) {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/users/${user.id}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify({
+          is_active: !user.is_active
+        })
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showToast(
+        data.error || "Couldn't update staff member",
+        true
+      );
+      return;
+    }
+
+    showToast(
+      `${user.name} ${
+        data.user.is_active
+          ? "reactivated"
+          : "deactivated"
+      }`
+    );
+
+    await loadStaff();
+    await loadAnalytics();
+
+  } catch (err) {
+    showToast("Couldn't reach the server", true);
+    console.error(err);
+  }
+}
+
+async function loadVisitors() {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/visitors`,
+      {
+        headers: {
+          Authorization: `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      if (res.status === 401) {
+        $("signOutBtn").click();
+      }
+      return;
+    }
+
+    visitors = data.visitors;
+    renderVisitors();
+
+  } catch (err) {
+    console.error("Load visitors failed:", err);
+  }
+}
+
+function renderVisitors() {
+  const container = $("visitorList");
+  container.innerHTML = "";
+
+  if (visitors.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        No visitors logged yet.
+      </div>
+    `;
+    return;
+  }
+
+  const shepherds =
+    staff.filter(
+      (u) =>
+        u.role === "shepherd" &&
+        u.is_active
+    );
+
+  visitors.forEach((v) => {
+    const card = document.createElement("div");
+    card.className = "visitor-card";
+
+    const visitDate =
+      new Date(v.visit_date).toLocaleDateString(
+        [],
+        {
+          month: "short",
+          day: "numeric"
+        }
+      );
+
+    const options =
+      [
+        `<option value="">
+          Unassigned
+        </option>`
+      ]
+        .concat(
+          shepherds.map(
+            (s) => `
+              <option
+                value="${s.id}"
+                ${s.id === v.shepherd_id ? "selected" : ""}
+              >
+                ${escapeHtml(s.name)}
+              </option>
+            `
+          )
+        );
+
+    card.innerHTML = `
+      <div class="visitor-top">
+        <p class="name">
+          ${escapeHtml(v.full_name)}
+        </p>
+
+        <span class="date">
+          ${visitDate}
+        </span>
+      </div>
+
+      <div class="visitor-meta">
+        ${escapeHtml(v.phone)}
+
+        ${
+          v.source
+            ? " · " + formatSource(v.source)
+            : ""
+        }
+      </div>
+
+      <button
+        class="journey-btn"
+        type="button"
+        data-journey-id="${v.id}"
+      >
+        View Visitor Journey
+      </button>
+
+      <div class="assign-row" style="margin-top:10px;">
+        <select data-visitor-id="${v.id}">
+          ${options.join("")}
+        </select>
+
+        <button
+          class="btn btn-primary"
+          data-save-id="${v.id}"
+        >
+          Save
+        </button>
+      </div>
+    `;
+
+    card
+      .querySelector("[data-journey-id]")
+      .addEventListener(
+        "click",
+        () => openVisitorJourney(v.id)
+      );
+
+    card
+      .querySelector("[data-save-id]")
+      .addEventListener(
+        "click",
+        () => {
+          const select = card.querySelector("select");
+          assignShepherd(
+            v.id,
+            select.value || null
+          );
+        }
+      );
+
+    container.appendChild(card);
+  });
+}
+
+async function assignShepherd(visitorId, shepherdId) {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/visitors/${visitorId}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify({
+          shepherd_id: shepherdId
+        })
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showToast(
+        data.error || "Couldn't assign shepherd",
+        true
+      );
+      return;
+    }
+
+    showToast("Shepherd assigned ✓");
+
+    await loadVisitors();
+    await loadAnalytics();
+
+  } catch (err) {
+    showToast("Couldn't reach the server", true);
+    console.error(err);
+  }
+}
+
+
+async function openVisitorJourney(visitorId) {
+  const modal = $("journeyModal");
+  const body = $("journeyBody");
+
+  modal.classList.add("show");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  $("journeyTitle").textContent = "Visitor Profile";
+  $("journeyPhone").textContent = "";
+  body.innerHTML = `<div class="journey-loading">Loading visitor journey…</div>`;
+
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/visitors/${visitorId}/journey`,
+      {
+        headers: {
+          Authorization: `Bearer ${authToken}`
+        }
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      body.innerHTML =
+        `<div class="journey-error">${escapeHtml(data.error || "Couldn't load visitor journey.")}</div>`;
+      return;
+    }
+
+    renderVisitorJourney(data);
+  } catch (err) {
+    console.error("Visitor journey error:", err);
+    body.innerHTML =
+      `<div class="journey-error">Couldn't reach the server.</div>`;
+  }
+}
+
+function renderVisitorJourney(data) {
+  const person = data.person;
+  const summary = data.summary;
+  const visits = data.visits || [];
+  const tasks = data.tasks || [];
+  const notes = data.notes || [];
+
+  $("journeyTitle").textContent = person.full_name;
+  $("journeyPhone").textContent = person.phone;
+
+  const currentShepherd =
+    summary.current_shepherd_name || "Unassigned";
+
+  const conversionLabel =
+    summary.has_returned
+      ? "Returned"
+      : "First-time";
+
+  const historyTasks = tasks.filter((task) =>
+    task.status === "completed" || task.status === "skipped"
+  );
+
+  const nextTasks = tasks.filter((task) =>
+    task.status === "pending" || task.status === "overdue"
+  );
+
+  const visitHistory = visits.map((visit) => ({
+    sortDate: new Date(visit.visit_date),
+    html: `
+      <div class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-title">
+          Church visit · ${formatSource(visit.source || "unknown")}
+        </div>
+        <div class="timeline-meta">
+          ${formatDateTime(visit.visit_date)}
+          · Shepherd: ${escapeHtml(visit.shepherd_name || "Unassigned")}
+        </div>
+      </div>
+    `
+  }));
+
+  const completedHistory = historyTasks.map((task) => ({
+    sortDate: new Date(task.completed_at || task.due_date || task.created_at),
+    html: `
+      <div class="timeline-item">
+        <span class="timeline-dot task"></span>
+        <div class="timeline-title">
+          ${formatTaskType(task.type)}
+          <span class="task-status ${escapeHtml(task.status)}">
+            ${escapeHtml(task.status)}
+          </span>
+        </div>
+        <div class="timeline-meta">
+          ${
+            task.completed_at
+              ? `Completed ${formatDateTime(task.completed_at)}`
+              : `Due ${formatDateTime(task.due_date)}`
+          }
+          · ${escapeHtml(task.assigned_to_name || "Unassigned")}
+        </div>
+        ${
+          task.notes
+            ? `<div class="timeline-note">${escapeHtml(task.notes)}</div>`
+            : ""
+        }
+      </div>
+    `
+  }));
+
+  const history = [...visitHistory, ...completedHistory]
+    .sort((a, b) => b.sortDate - a.sortDate)
+    .map((item) => item.html)
+    .join("");
+
+  const nextActions = nextTasks
+    .sort((a, b) => new Date(a.due_date) - new Date(b.due_date))
+    .map((task) => `
+      <div class="next-action" data-task-card="${task.id}">
+        <div class="next-action-title">
+          <span>${formatTaskType(task.type)}</span>
+          <span class="task-status ${escapeHtml(task.status)}">
+            ${escapeHtml(task.status)}
+          </span>
+        </div>
+
+        <div class="next-action-date">
+          Due ${formatDateTime(task.due_date)}
+          · ${escapeHtml(task.assigned_to_name || "Unassigned")}
+        </div>
+
+        ${
+          task.notes
+            ? `<div class="timeline-note">${escapeHtml(task.notes)}</div>`
+            : ""
+        }
+
+        <div class="next-action-controls">
+          <button class="mini-btn complete" type="button" data-task-complete="${task.id}">
+            Complete
+          </button>
+
+          <button class="mini-btn skip" type="button" data-task-skip="${task.id}">
+            Skip
+          </button>
+
+          <button class="mini-btn" type="button" data-task-note-toggle="${task.id}">
+            Add task note
+          </button>
+        </div>
+
+        <div class="task-note-box" data-task-note-box="${task.id}">
+          <textarea
+            maxlength="2000"
+            data-task-note-input="${task.id}"
+            placeholder="Add a note about this follow-up…"
+          >${escapeHtml(task.notes || "")}</textarea>
+
+          <div class="task-note-actions">
+            <button class="mini-btn" type="button" data-task-note-save="${task.id}">
+              Save note
+            </button>
           </div>
         </div>
-      `;
-      card.querySelector('[data-action="toggle"]').addEventListener("click", () => toggleActive(user));
-      container.appendChild(card);
+      </div>
+    `)
+    .join("");
+
+  const notesHtml = notes.length
+    ? notes.map((note) => `
+        <div class="pastoral-note">
+          <div class="pastoral-note-text">
+            ${escapeHtml(note.note)}
+          </div>
+          <div class="pastoral-note-meta">
+            ${escapeHtml(note.author_name || "ChurchPulse staff")}
+            · ${formatDateTime(note.created_at)}
+          </div>
+        </div>
+      `).join("")
+    : `<div class="empty-state">No pastoral notes yet.</div>`;
+
+  $("journeyBody").innerHTML = `
+    <div class="journey-summary">
+      <div class="journey-stat">
+        <span>Total Visits</span>
+        <strong>${summary.total_visits}</strong>
+      </div>
+
+      <div class="journey-stat ${summary.has_returned ? "converted" : ""}">
+        <span>Journey Status</span>
+        <strong>${conversionLabel}</strong>
+      </div>
+
+      <div class="journey-stat">
+        <span>Completed Follow-ups</span>
+        <strong>${summary.completed_tasks}</strong>
+      </div>
+
+      <div class="journey-stat">
+        <span>Outstanding</span>
+        <strong>${summary.open_tasks}</strong>
+      </div>
+    </div>
+
+    <div class="journey-section">
+      <h3>Profile Summary</h3>
+      <div class="journey-current">
+        <strong>First visit:</strong> ${formatDateTime(summary.first_visit)}<br>
+        <strong>Latest visit:</strong> ${formatDateTime(summary.latest_visit)}<br>
+        <strong>Current shepherd:</strong> ${escapeHtml(currentShepherd)}<br>
+        <strong>Primary source:</strong> ${formatSource(summary.primary_source || "unknown")}<br>
+        <strong>Total follow-ups:</strong> ${summary.total_tasks}
+      </div>
+    </div>
+
+    <div class="journey-section journey-columns">
+      <div class="journey-column">
+        <h3>Journey History</h3>
+        <div class="timeline">
+          ${history || `<div class="empty-state">No completed journey activity yet.</div>`}
+        </div>
+      </div>
+
+      <div class="journey-column">
+        <h3>Next Actions</h3>
+        ${
+          nextActions ||
+          `<div class="empty-state">No outstanding follow-up actions.</div>`
+        }
+      </div>
+    </div>
+
+    <div class="journey-section">
+      <h3>Pastoral Notes</h3>
+
+      <div class="pastoral-note-form">
+        <textarea
+          id="pastoralNoteInput"
+          maxlength="2000"
+          placeholder="Add a pastoral note — e.g. requested prayer, interested in baptism, needs a home visit…"
+        ></textarea>
+
+        <div class="note-actions">
+          <button
+            class="btn btn-primary"
+            id="savePastoralNoteBtn"
+            type="button"
+          >
+            Add Note
+          </button>
+        </div>
+      </div>
+
+      <div class="note-list" id="pastoralNoteList">
+        ${notesHtml}
+      </div>
+    </div>
+  `;
+
+  $("savePastoralNoteBtn").addEventListener(
+    "click",
+    () => addPastoralNote(data.person.anchor_visitor_id)
+  );
+
+  document.querySelectorAll("[data-task-complete]").forEach((button) => {
+    button.addEventListener("click", () => {
+      updateJourneyTask(
+        button.dataset.taskComplete,
+        { status: "completed" },
+        data.person.anchor_visitor_id
+      );
     });
-  }
+  });
 
-  async function toggleActive(user) {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/users/${user.id}`, {
+  document.querySelectorAll("[data-task-skip]").forEach((button) => {
+    button.addEventListener("click", () => {
+      updateJourneyTask(
+        button.dataset.taskSkip,
+        { status: "skipped" },
+        data.person.anchor_visitor_id
+      );
+    });
+  });
+
+  document.querySelectorAll("[data-task-note-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const taskId = button.dataset.taskNoteToggle;
+      document
+        .querySelector(`[data-task-note-box="${taskId}"]`)
+        ?.classList.toggle("show");
+    });
+  });
+
+  document.querySelectorAll("[data-task-note-save]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const taskId = button.dataset.taskNoteSave;
+      const input = document.querySelector(
+        `[data-task-note-input="${taskId}"]`
+      );
+
+      updateJourneyTask(
+        taskId,
+        { notes: input?.value.trim() || "" },
+        data.person.anchor_visitor_id
+      );
+    });
+  });
+}
+
+
+async function updateJourneyTask(taskId, changes, visitorId) {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/tasks/${taskId}`,
+      {
         method: "PATCH",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },
-        body: JSON.stringify({ is_active: !user.is_active }),
-      });
-      const data = await res.json();
-      if (!res.ok) { showToast(data.error || "Couldn't update staff member", true); return; }
-      showToast(`${user.name} ${data.user.is_active ? "reactivated" : "deactivated"}`);
-      loadStaff();
-    } catch (err) {
-      showToast("Couldn't reach the server", true);
-      console.error(err);
-    }
-  }
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify(changes)
+      }
+    );
 
-  // ---------- Visitor assignment ----------
-  async function loadVisitors() {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/visitors`, { headers: { Authorization: `Bearer ${authToken}` } });
-      const data = await res.json();
-      if (!res.ok) { if (res.status === 401) $("signOutBtn").click(); return; }
-      visitors = data.visitors;
-      renderVisitors();
-    } catch (err) { console.error("Load visitors failed:", err); }
-  }
+    const data = await res.json();
 
-  function renderVisitors() {
-    const container = $("visitorList");
-    container.innerHTML = "";
-    if (visitors.length === 0) {
-      container.innerHTML = `<div class="empty-state">No visitors logged yet.</div>`;
+    if (!res.ok) {
+      showToast(
+        data.error || "Couldn't update follow-up task.",
+        true
+      );
       return;
     }
-    const shepherds = staff.filter((u) => u.role === "shepherd" && u.is_active);
 
-    visitors.forEach((v) => {
-      const card = document.createElement("div");
-      card.className = "visitor-card";
-      const visitDate = new Date(v.visit_date).toLocaleDateString([], { month: "short", day: "numeric" });
-      const currentShepherd = shepherds.find((s) => s.id === v.shepherd_id);
-
-      const options = [`<option value="">Unassigned</option>`]
-        .concat(shepherds.map((s) => `<option value="${s.id}" ${s.id === v.shepherd_id ? "selected" : ""}>${s.name}</option>`));
-
-      card.innerHTML = `
-        <div class="visitor-top">
-          <p class="name">${v.full_name}</p>
-          <span class="date">${visitDate}</span>
-        </div>
-        <div class="visitor-meta">${v.phone}${v.source ? " · " + v.source : ""}</div>
-        <div class="assign-row">
-          <select data-visitor-id="${v.id}">${options.join("")}</select>
-          <button class="btn btn-primary" data-save-id="${v.id}">Save</button>
-        </div>
-      `;
-      card.querySelector("[data-save-id]").addEventListener("click", () => {
-        const select = card.querySelector("select");
-        assignShepherd(v.id, select.value || null);
-      });
-      container.appendChild(card);
-    });
-  }
-
-  async function assignShepherd(visitorId, shepherdId) {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/visitors/${visitorId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${authToken}` },
-        body: JSON.stringify({ shepherd_id: shepherdId }),
-      });
-      const data = await res.json();
-      if (!res.ok) { showToast(data.error || "Couldn't assign shepherd", true); return; }
-      showToast("Shepherd assigned ✓");
-      loadVisitors();
-    } catch (err) {
-      showToast("Couldn't reach the server", true);
-      console.error(err);
+    if (changes.status === "completed") {
+      showToast("Follow-up completed ✓");
+    } else if (changes.status === "skipped") {
+      showToast("Follow-up skipped");
+    } else {
+      showToast("Task note saved ✓");
     }
+
+    await Promise.all([
+      openVisitorJourney(visitorId),
+      loadAnalytics()
+    ]);
+  } catch (err) {
+    console.error("Journey task update error:", err);
+    showToast("Couldn't reach the server.", true);
+  }
+}
+
+async function addPastoralNote(visitorId) {
+  const input = $("pastoralNoteInput");
+  const button = $("savePastoralNoteBtn");
+  const note = input.value.trim();
+
+  if (!note) {
+    showToast("Write a pastoral note first.", true);
+    return;
   }
 
-  function showToast(message, isError) {
-    const toast = $("toast");
-    toast.textContent = message;
-    toast.style.background = isError ? "var(--danger)" : "var(--success)";
-    toast.style.color = isError ? "#2a0d0a" : "#0d1f16";
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2200);
-  }
+  button.disabled = true;
+  button.textContent = "Saving...";
 
-  function iconPause() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`; }
-  function iconPlay() { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l16 9-16 9V3z" stroke-linejoin="round"/></svg>`; }
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/api/visitors/${visitorId}/notes`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`
+        },
+        body: JSON.stringify({ note })
+      }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      showToast(data.error || "Couldn't save pastoral note.", true);
+      return;
+    }
+
+    input.value = "";
+    showToast("Pastoral note added ✓");
+
+    await openVisitorJourney(visitorId);
+  } catch (err) {
+    console.error("Add pastoral note error:", err);
+    showToast("Couldn't reach the server.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Add Note";
+  }
+}
+
+function closeVisitorJourney() {
+  const modal = $("journeyModal");
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+$("journeyClose").addEventListener("click", closeVisitorJourney);
+
+$("journeyModal").addEventListener("click", (event) => {
+  if (event.target === $("journeyModal")) {
+    closeVisitorJourney();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && $("journeyModal").classList.contains("show")) {
+    closeVisitorJourney();
+  }
+});
+
+function formatDateTime(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  return date.toLocaleString(
+    [],
+    {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    }
+  );
+}
+
+function formatTaskType(type) {
+  return String(type || "follow-up")
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function showToast(message, isError) {
+  const toast = $("toast");
+
+  toast.textContent = message;
+
+  toast.style.background =
+    isError
+      ? "var(--danger)"
+      : "var(--success)";
+
+  toast.style.color =
+    isError
+      ? "#2a0d0a"
+      : "#0d1f16";
+
+  toast.classList.add("show");
+
+  setTimeout(
+    () => toast.classList.remove("show"),
+    2200
+  );
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function iconPause() {
+  return `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <rect x="6" y="4" width="4" height="16" />
+      <rect x="14" y="4" width="4" height="16" />
+    </svg>
+  `;
+}
+
+function iconPlay() {
+  return `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    >
+      <path
+        d="M5 3l16 9-16 9V3z"
+        stroke-linejoin="round"
+      />
+    </svg>
+  `;
+}
 </script>
 
 </body>

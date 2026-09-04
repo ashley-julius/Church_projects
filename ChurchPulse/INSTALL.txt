@@ -1,0 +1,30 @@
+ChurchPulse Mobile Polish + Production Readiness Update
+
+This package adds:
+- Mobile polish for the landing page
+- Mobile polish for Shepherd Dashboard and Visitor Journey
+- .env.production.example
+- middleware/security-headers.js
+- scripts/predeploy-check.js
+- scripts/smoke-test.js
+- PRODUCTION_READINESS.md
+
+Install:
+  cd ~/Projects/Church_projects/ChurchPulse
+  unzip -o /mnt/c/Users/user/Downloads/ChurchPulse-production-readiness-update.zip
+
+Then restart:
+  npm run dev
+
+Check the app:
+  http://localhost:4000/
+
+Run the local route smoke test:
+  node scripts/smoke-test.js
+
+Run the predeployment check:
+  node scripts/predeploy-check.js
+
+IMPORTANT:
+The security header module is included but is NOT auto-wired into server.js.
+See PRODUCTION_READINESS.md for the two lines to add.
